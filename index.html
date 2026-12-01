@@ -71,6 +71,7 @@ legend{font-weight:600;margin-bottom:.5rem;padding:0;font-size:.86rem}
 
 /* pathway bar */
 .mix{margin-top:.2rem}
+.panel p.weight{margin:1.1rem 0 0;padding-top:.8rem;border-top:1px solid var(--rule)}
 .mix .bar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--paper-2)}
 .mix .bar i{display:block;height:100%;transition:width .5s ease}
 .mix ul{list-style:none;padding:0;margin:.55rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.15rem .8rem;font-size:.8rem;color:var(--ink-2)}
@@ -266,6 +267,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
       <div class="bar" id="mixbar" role="img" aria-label=""></div>
       <ul id="mixlegend"></ul>
     </div>
+    <p class="hint weight">This page has transferred <span id="weight">—</span> to you so far.</p>
   </aside>
 </section>
 
@@ -436,7 +438,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
 </main>
 
 <footer>
-  <span>This page has transferred <span id="weight">—</span> to you. <a href="#">Back to top</a></span>
+  <span><a href="#">Back to top</a></span>
   <span>Updated November 2026</span>
 </footer>
 </div>
