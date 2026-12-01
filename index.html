@@ -1,231 +1,663 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
-  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
-<title>Yi Ding </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yi Ding — Planetary-aware computing, Purdue ECE</title>
+<meta name="description" content="Yi Ding is an Assistant Professor at Purdue ECE who leads the STYLE Lab. The lab builds metrics and systems that account for computing's energy use, carbon emissions, water consumption and biodiversity loss.">
+<meta name="theme-color" content="#FFFFFF">
+<style>
+:root{
+  --paper:#FFFFFF;
+  --paper-2:#EEF2EF;
+  --ink:#17282A;        /* spruce ink */
+  --ink-2:#4A5D5C;
+  --rule:#B9C6C0;
+  --energy:#B8860B;     /* sodium lamp */
+  --carbon:#5E4B3C;     /* peat */
+  --water:#2B6A8A;      /* river */
+  --bio:#5F7A1F;        /* moss */
+  --serif: "Aptos Serif","Iowan Old Style","Palatino Linotype",Palatino,Charter,"Bitstream Charter","Source Serif Pro",Georgia,ui-serif,serif;
+  --sans: var(--serif);
+  --measure: 92ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);
+  font-variant-numeric: oldstyle-nums proportional-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--water)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--water);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--paper);padding:.4rem .8rem;z-index:9}
+.wrap{max-width:none;margin:0;padding:0 clamp(1rem,3.5vw,4rem)}
+
+/* top bar */
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:1.4rem 0 .9rem;border-bottom:1px solid var(--rule)}
+.brand{font-size:1.15rem;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.brand span{font-weight:400;color:var(--ink-2)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.3rem;flex-wrap:wrap;font-family:var(--sans);font-size:.88rem}
+nav a{text-decoration:none;color:var(--ink-2)} nav a:hover{color:var(--ink);text-decoration:underline}
+
+/* hero / live sentence */
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:clamp(1.5rem,4vw,4rem);padding:clamp(1.8rem,4vw,3rem) 0 2rem;align-items:start}
+.lede{font-size:1.3rem;line-height:1.5;margin:0;font-weight:400;max-width:none}
+.lede .n{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;padding:0 .08em;border-bottom:2px solid currentColor;font-weight:600}
+.lede .e{color:var(--energy)} .lede .c{color:var(--carbon)} .lede .w{color:var(--water)} .lede .b{color:var(--bio)}
+.lede .g{font-style:italic}
+.status{font-family:var(--sans);font-size:.85rem;color:var(--ink-2);margin:1.2rem 0 0;display:flex;align-items:center;gap:.5rem}
+.pulse{width:.55rem;height:.55rem;border-radius:50%;background:var(--bio);flex:none}
+.live .pulse{animation:p 2s ease-in-out infinite}
+@keyframes p{50%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.live .pulse{animation:none}}
+.whoami{margin-top:1.4rem;max-width:none;font-size:1rem;color:var(--ink-2)}
+.whoami strong{color:var(--ink);font-weight:600}
+
+/* controls */
+.panel{font-family:var(--sans);font-size:.9rem;border-left:1px solid var(--rule);padding-left:clamp(1rem,3vw,2rem)}
+.panel h2{font:600 1rem/1.3 var(--serif);margin:0 0 .3rem}
+.panel p.hint{margin:0 0 .9rem;color:var(--ink-2);font-size:.84rem;line-height:1.45}
+fieldset{border:0;margin:0 0 1.4rem;padding:0}
+legend{font-weight:600;margin-bottom:.5rem;padding:0;font-size:.86rem}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;border:1px solid var(--rule);border-radius:6px;padding:.5rem .65rem;line-height:1.25;background:transparent;transition:background .15s,border-color .15s}
+.seg span small{display:block;color:var(--ink-2);font-size:.76rem;font-variant-numeric:tabular-nums}
+.seg input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg input:checked + span small{color:var(--paper-2)}
+.seg input:focus-visible + span{outline:2px solid var(--water);outline-offset:2px}
+
+/* pathway bar */
+.mix{margin-top:.2rem}
+.mix .bar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--paper-2)}
+.mix .bar i{display:block;height:100%;transition:width .5s ease}
+.mix ul{list-style:none;padding:0;margin:.55rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.15rem .8rem;font-size:.8rem;color:var(--ink-2)}
+.mix li{display:flex;gap:.4rem;align-items:center}
+.sw{width:.65rem;height:.65rem;border-radius:2px;flex:none}
+
+/* meters */
+.meters{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.meter{padding:1rem 1rem 1.1rem 0;border-right:1px solid var(--rule)}
+.meter + .meter{padding-left:1rem}
+.meter:last-child{border-right:0}
+.meter h3{font:600 .95rem/1.2 var(--sans);margin:0 0 .45rem;display:flex;align-items:center;gap:.45rem}
+.meter .v{font-size:1.2rem;font-variant-numeric:lining-nums tabular-nums;line-height:1.1;letter-spacing:-.01em}
+.meter .u{font-family:var(--sans);font-size:.78rem;color:var(--ink-2);margin-top:.3rem;line-height:1.35}
+
+/* four grids comparison */
+.compare{padding:1.8rem 0 1rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(1.2rem,4vw,3.5rem);align-items:start}
+.compare h2{font-size:1.15rem;margin:0 0 .4rem;font-weight:600}
+.compare p{margin:0;color:var(--ink-2);font-size:.98rem}
+.cmpctl{font-family:var(--sans);font-size:.85rem;display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .9rem}
+.cmpctl button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:99px;padding:.3rem .8rem;cursor:pointer}
+.cmpctl button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rows{font-family:var(--sans);font-size:.88rem}
+.row{display:grid;grid-template-columns:9rem 1fr 7.5rem;gap:.8rem;align-items:center;padding:.35rem 0}
+.row .track{height:10px;background:var(--paper-2);border-radius:2px;overflow:hidden}
+.row .fill{height:100%;transition:width .5s ease}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.row.sel .name{font-weight:700}
+.row .best{font-size:.72rem;color:var(--bio);margin-left:.3rem}
+
+details.method{margin:1.6rem 0 0;border-top:1px solid var(--rule);padding-top:1rem;font-size:.95rem}
+details.method summary{cursor:pointer;font-family:var(--sans);font-size:.9rem;font-weight:600}
+.method ol{padding-left:1.2rem;max-width:var(--measure)}
+.method li{margin:.45rem 0}
+.method table{border-collapse:collapse;font-family:var(--sans);font-size:.8rem;margin:.6rem 0 1rem;font-variant-numeric:tabular-nums}
+.method th,.method td{border-bottom:1px solid var(--rule);padding:.3rem .7rem .3rem 0;text-align:left}
+.method .note{color:var(--ink-2);max-width:var(--measure)}
+
+/* sections */
+section.block{padding:clamp(2.2rem,4vw,3.2rem) 0 0}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:clamp(1rem,4vw,3rem);align-items:start}
+.side h2,.shead > h2{font-size:1.25rem;font-weight:600;margin:0;line-height:1.2;position:sticky;top:1rem}
+.shead > h2 small{display:block;font:400 .85rem/1.45 var(--sans);color:var(--ink-2);margin-top:.4rem;max-width:22ch}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1em}
+
+.about{display:block}
+#about .prose{max-width:none}
+#about .shead{align-items:stretch}
+#about .side{margin-top:calc(-1.5rem - .8rem)}
+#about .side h2{line-height:1.5rem;position:static}
+.side{display:flex;flex-direction:column}
+.side .portrait{margin-top:.8rem;width:100%;max-width:200px;flex:1 1 0;min-height:0;aspect-ratio:auto}
+.side .portrait img{height:100%}
+.portrait{width:min(180px,100%);aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--paper-2);display:grid;place-items:center;font-size:2.4rem;color:var(--ink-2)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85)}
+.facts{font-family:var(--sans);font-size:.86rem;color:var(--ink-2);margin-top:.9rem;line-height:1.5}
+
+.dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.dim{padding:1.1rem 1.4rem 1.3rem 0;border-bottom:1px solid var(--rule)}
+.dim{border-right:1px solid var(--rule)}.dim + .dim{padding-left:1.4rem}.dim:last-child{border-right:0}
+.dim h3{margin:0 0 .3rem;font-size:1.02rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+.dim p{margin:0 0 .6rem;font-size:.97rem;color:var(--ink-2)}
+.dim ul{margin:0;padding:0;list-style:none;font-size:.9rem}
+.dim li{padding:.12rem 0}
+.dim li em{color:var(--ink-2);font-style:normal;font-family:var(--sans);font-size:.78rem}
+
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--rule);font-size:.98rem}
+.news time{font-family:var(--sans);font-size:.82rem;color:var(--ink-2);font-variant-numeric:tabular-nums;padding-top:.2rem}
+details.more summary{cursor:pointer;font-family:var(--sans);font-size:.88rem;font-weight:600;padding:.9rem 0}
+
+.filters{font-family:var(--sans);font-size:.85rem;display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.2rem}
+.filters button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:99px;padding:.3rem .85rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pubyear{font:600 1rem var(--sans);margin:1.4rem 0 .3rem;color:var(--ink-2)}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.pubs .t{font-size:1rem}
+.pubs .t a{text-decoration-color:var(--rule)}
+.pubs .m{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);margin-top:.1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:.3rem}
+.pubs .a{font-size:.9rem;color:var(--ink-2)}
+.pubs .v{font-size:.92rem;margin-top:.1rem}
+.pubs .v strong{font-weight:700}
+.pubs .m a{color:var(--ink-2)}
+
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.4rem 2rem;margin:0;padding:0;list-style:none}
+.people li{font-size:1rem}
+.people span{display:block;font-family:var(--sans);font-size:.82rem;color:var(--ink-2)}
+.join{margin-top:1.6rem;padding:1rem 1.2rem;background:var(--paper-2);border-radius:4px;max-width:var(--measure);font-size:.97rem}
+
+.teach{display:block;max-width:860px}
+.teach h3{font-size:1rem;font-weight:600;margin:0 0 .3rem}
+.news .src{display:block;font-family:var(--sans);font-size:.8rem;color:var(--ink-2)}
+
+footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1.4rem 0 2.5rem;font-family:var(--sans);font-size:.84rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:1100px){
+  .dims{grid-template-columns:1fr 1fr}
+  .dim:nth-child(2){border-right:0}.dim:nth-child(3){padding-left:0}
+  .dim:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr}
+  .panel{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:1.4rem}
+  .meters{grid-template-columns:1fr 1fr}
+  .meter:nth-child(2){border-right:0}
+  .meter:nth-child(3){padding-left:0}
+  .meter:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .compare{grid-template-columns:1fr}
+  .teach{grid-template-columns:1fr}
+  .shead{grid-template-columns:1fr}
+  .shead > h2{position:static}
+  #about .side{margin-top:0}
+  .side .portrait{flex:none;aspect-ratio:4/5;width:160px}
+  .dims{grid-template-columns:1fr}
+  .dim,.dim + .dim{border-right:0;padding-left:0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .lede{font-size:1.15rem}
+  .about{grid-template-columns:1fr}
+  .side .portrait{width:140px}
+  .row{grid-template-columns:6.5rem 1fr 6rem;gap:.5rem}
+  .news li{grid-template-columns:1fr;gap:0}
+}
+</style>
 </head>
 <body>
-<table summary="Table for page layout." id="tlayout">
-<tr valign="top">
-<td id="layout-menu">
-<div class="menu-item"><a href="index.html">Home</a></div>
-<div class="menu-item"><a href="lab.html">Lab</a></div>
-<div class="menu-item"><a href="pub.html">Publications</a></div>
-<div class="menu-item"><a href="media.html">Media</a></div>
-<div class="menu-item"><a href="teach.html">Teaching</a></div>
-</td>
-<td id="layout-content">
-<div id="toptitle">
-<h1>Yi Ding <br /></h1>
-<div id="subtitle"><a href="~" target=&ldquo;blank&rdquo;>Planetary-Aware Computing</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#">Yi Ding <span>Purdue ECE</span></a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#papers">Papers</a></li>
+    <li><a href="#lab">Lab</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="CV.pdf">CV (PDF)</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<!-- ============ LIVE FOOTPRINT ============ -->
+<section class="hero" aria-labelledby="live-title">
+  <div>
+    <h1 id="live-title" class="lede" aria-live="off">
+      Since you arrived, reading this page has drawn
+      <span class="n e" id="s-e">0 mWh</span> of electricity, emitted
+      <span class="n c" id="s-c">0 mg</span> of CO₂e, used
+      <span class="n w" id="s-w">0 mL</span> of water and caused
+      <span class="n b" id="s-b">0</span> species·yr of potential species loss on the
+      <span class="g" id="s-g">California</span> grid.
+    </h1>
+    <p class="status" id="status"><span class="pulse" aria-hidden="true"></span><span id="status-text">Counting while this tab is visible.</span></p>
+    <p class="whoami">I'm <strong>Yi Ding</strong>, an Assistant Professor in the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="#lab"><strong>STYLE Lab</strong></a> (<strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning). I study <a href="#research"><strong>planetary-aware computing</strong></a>: metrics and systems that account for the energy, carbon, water and biodiversity footprint of computing. The numbers above are one small example of that work.</p>
+  </div>
+
+  <aside class="panel" aria-label="Footprint settings">
+    <h2>Change the assumptions</h2>
+    <p class="hint">Your visit's footprint depends on where the electricity comes from and which device you're using.</p>
+    <fieldset>
+      <legend>Electricity grid</legend>
+      <div class="seg" id="grids"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Your device</legend>
+      <div class="seg two">
+        <label><input type="radio" name="dev" value="20"><span>Laptop or desktop<small>20 W</small></span></label>
+        <label><input type="radio" name="dev" value="1.5"><span>Phone or tablet<small>1.5 W</small></span></label>
+      </div>
+    </fieldset>
+    <div class="mix" aria-labelledby="mix-h">
+      <p id="mix-h" style="font-weight:600;font-size:.86rem;margin:0 0 .5rem">Where the biodiversity impact comes from</p>
+      <div class="bar" id="mixbar" role="img" aria-label=""></div>
+      <ul id="mixlegend"></ul>
+    </div>
+  </aside>
+</section>
+
+<div class="meters" role="group" aria-label="Running totals for your visit">
+  <div class="meter"><h3><span class="sw" style="background:var(--energy)"></span>Electricity</h3><div class="v" id="m-e">—</div><div class="u" id="m-e-u">network, data centres and your screen</div></div>
+  <div class="meter"><h3><span class="sw" style="background:var(--carbon)"></span>Carbon</h3><div class="v" id="m-c">—</div><div class="u">CO₂-equivalent from generation</div></div>
+  <div class="meter"><h3><span class="sw" style="background:var(--water)"></span>Water</h3><div class="v" id="m-w">—</div><div class="u">consumed by generation and cooling</div></div>
+  <div class="meter"><h3><span class="sw" style="background:var(--bio)"></span>Biodiversity</h3><div class="v" id="m-b">—</div><div class="u">species·yr of potential species loss</div></div>
 </div>
+
+<div class="compare">
+  <div>
+    <h2>The same visit on four grids</h2>
+    <p>Lower carbon doesn't mean lower water use or less harm to biodiversity. Choose a measure to see how the grids rank.</p>
+  </div>
+  <div>
+    <div class="cmpctl" role="group" aria-label="Measure to compare" id="cmpctl">
+      <button type="button" data-k="c" aria-pressed="true">Carbon</button>
+      <button type="button" data-k="w" aria-pressed="false">Water</button>
+      <button type="button" data-k="b" aria-pressed="false">Biodiversity</button>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
 </div>
-<table class="imgtable"><tr><td>
-<img src=".\images\yiding.jpg" alt="alt text" width="160px" height="200px" />&nbsp;</td>
-<td align="left"><p><b>Yi Ding</b> <br />
-Assistant Professor <br /> 
-<a href="https://engineering.purdue.edu/ECE" target=&ldquo;blank&rdquo;>Elmore Family School of Electrical and Computer Engineering</a> <br />
-Faculty Affiliate: <a href="https://research.purdue.edu/isf/index.php">Institute for a Sustainable Future</a>, <a href="https://engineering.purdue.edu/ISC/">Intelligent Software & Systems Center (ISC)</a>, <a href="https://www.purdue.edu/computes/institute-for-physical-artificial-intelligence/">Institute for Physical Artificial Intelligence</a> <br /> 
-<a href="https://www.purdue.edu/" target=&ldquo;blank&rdquo;>Purdue University</a>  <br />
-<a href="CV.pdf">Curriculum Vitae</a> <br /><br />
-Office: BHEE 336 <br />
-Mailing Address: 465 Northwestern Ave, West Lafayette, Indiana 47907 <br />
-Email: yiding at purdue dot edu
-</p>
-</td></tr></table>
-<p>I am an Assistant Professor of the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="lab.html">STYLE (<b>S</b>ustainable and <b>T</b>rustworthy computing s<b>Y</b>stems and <b>LE</b>arning) Lab</a>. Previously, I was an NSF Computing Innovation Fellow and Postdoctoral Associate at <a href="https://www.csail.mit.edu/">MIT CSAIL</a> mentored by <a href="https://people.csail.mit.edu/mcarbin/">Michael Carbin</a>. During my postdoc, I also held a visiting position at <a href="https://www.metacareers.com/life/facebook-infrastructure-inside-data-center-strategy-and-development/">Meta Infra Data Center</a> to improve server maintenance efficiency in hyperscale datacenters. I received my Ph.D. in Computer Science from <a href="http://www.cs.uchicago.edu">The University of Chicago</a> advised by <a href="http://people.cs.uchicago.edu/~hankhoffmann/">Henry Hoffmann</a>.
-</p>
 
+<details class="method">
+  <summary>How this is estimated</summary>
+  <ol>
+    <li><strong>Electricity.</strong> Data this page has transferred, measured in your browser, × 0.114 kWh/GB for networks and data centres (Sustainable Web Design Model v4). Add the time this tab has been visible × your device's power: 20 W for a laptop or desktop, 1.5 W for a phone or tablet. The method is attributional, so the device figure covers the whole device, including its screen.</li>
+    <li><strong>Grid intensities.</strong> Each kWh is multiplied by the selected grid's per-kWh carbon, water, acidification and ozone-formation intensities. These come from Table 1 of BIRDS (EMNLP 2026 Findings).</li>
+    <li><strong>Biodiversity.</strong> The four pathways are converted to species·yr with ReCiPe 2016 endpoint factors at a 100-year horizon, then summed.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Per kWh</th><th>kg CO₂e</th><th>m³ water</th><th>kg SO₂e</th><th>kg NOₓe</th><th>species·yr</th></tr></thead>
+    <tbody id="ttable"></tbody>
+  </table>
+  <p class="note">Endpoint factors: climate change 2.80×10⁻⁹ per kg CO₂e; water use 1.35×10⁻⁸ per m³; acidification 2.12×10⁻⁷ per kg SO₂e; ozone formation 1.29×10⁻⁷ per kg NOₓe. Only operational impact is counted. Manufacturing, transport and recycling are left out; for LLM serving, BIRDS puts those at about 4% of the total. Grid water includes data-centre cooling, so it slightly overstates water use for your own device. Data transfer that your browser served from cache counts as zero. This page loads no fonts, trackers or third-party scripts. Sources: <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Sustainable Web Design Model</a>, <a href="https://github.com/TianyaoShi/BIRDS">BIRDS</a>, <a href="https://doi.org/10.1007/s11367-016-1246-y">ReCiPe 2016</a>.</p>
+</details>
 
+<!-- ============ ABOUT ============ -->
+<section class="block" id="about" aria-labelledby="about-h">
+  <div class="shead">
+    <div class="side"><h2 id="about-h">About</h2>
+      <div class="portrait" id="portrait"><img src="images/yiding.jpg" alt="Portrait of Yi Ding" width="180" height="225" onerror="this.onerror=function(){this.parentNode.textContent='YD'};this.src='https://y-ding.github.io/images/yiding.jpg'"></div>
+    </div>
+    <div class="about">
+      <div class="prose">
+        <p>I joined <a href="https://engineering.purdue.edu/ECE">Purdue ECE</a> in August 2023. I'm also affiliated with the <a href="https://research.purdue.edu/isf/index.php">Institute for a Sustainable Future</a>, the <a href="https://engineering.purdue.edu/ISC/">Intelligent Software &amp; Systems Center</a> and the <a href="https://www.purdue.edu/computes/institute-for-physical-artificial-intelligence/">Institute for Physical Artificial Intelligence</a>. I lead the <a href="https://greensoftware.foundation/standards/swi/">Software Water Intensity (SWI)</a> project at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation), a global effort to standardize how software's water footprint is measured.</p>
+        <p>Before Purdue, I was an NSF Computing Innovation Fellow and postdoctoral associate at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>, mentored by <a href="https://people.csail.mit.edu/mcarbin/">Michael Carbin</a>. I also held a visiting position at <a href="https://www.metacareers.com/life/facebook-infrastructure-inside-data-center-strategy-and-development/">Meta Infra Data Center</a>, where I worked on server maintenance efficiency in hyperscale data centres. I received my Ph.D. in Computer Science from the <a href="http://www.cs.uchicago.edu">University of Chicago</a>, advised by <a href="http://people.cs.uchicago.edu/~hankhoffmann/">Henry Hoffmann</a>.</p>
+        <p>My work sits where AI and machine learning, computer systems and human-centred computing meet. It applies to sustainability and to mental health.</p>
+        <div class="facts">
+          Office: BHEE 336, 465 Northwestern Ave, West Lafayette, IN 47907<br>
+          Email: yiding at purdue dot edu
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<p>
-I am a <b>Planetary-Aware Computing</b> researcher working at the intersection of AI/ML, computer systems, and human-centered computing.
+<!-- ============ RESEARCH ============ -->
+<section class="block" id="research" aria-labelledby="res-h">
+  <div class="shead">
+    <h2 id="res-h">Research<small>Computing systems that account for their physical infrastructure, natural resources and the people they serve.</small></h2>
+    <div class="dims">
+      <div class="dim">
+        <h3><span class="sw" style="background:var(--carbon)"></span>Energy and carbon</h3>
+        <p>Measuring, forecasting and reducing emissions from data centres and LLM serving.</p>
+        <ul>
+          <li><a href="https://arxiv.org/abs/2505.23970">Carbon-aware prompt caching</a> <em>SIGMETRICS 2026</em></li>
+          <li><a href="https://arxiv.org/abs/2412.20322">Disaggregated speculative decoding</a> <em>IEEE CAL 2025</em></li>
+          <li><a href="https://dl.acm.org/doi/10.1145/3679240.3734630">EnsembleCI</a> carbon-intensity forecasting <em>e-Energy 2025</em></li>
+          <li>Uncertainty-aware decarbonization <em>HotCarbon 2024</em></li>
+        </ul>
+      </div>
+      <div class="dim">
+        <h3><span class="sw" style="background:var(--water)"></span>Water</h3>
+        <p>Measuring software's water footprint, including a shared industry standard.</p>
+        <ul>
+          <li><a href="https://greensoftware.foundation/standards/swi/">Software Water Intensity</a>, <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation) <em>project lead</em></li>
+          <li><a href="https://arxiv.org/abs/2506.22773">A water-stress-weighted metric</a> <em>HotCarbon 2025</em></li>
+          <li><a href="https://aclanthology.org/2025.acl-long.519/">FUEL</a>: a functional-unit view of LLM serving <em>ACL 2025</em></li>
+        </ul>
+      </div>
+      <div class="dim">
+        <h3><span class="sw" style="background:var(--bio)"></span>Biodiversity</h3>
+        <p>Tracing computing's impact on ecosystems from chip fabrication to end of life.</p>
+        <ul>
+          <li><a href="https://aclanthology.org/2026.findings-emnlp.1207/">BIRDS</a>: biodiversity impact of LLM serving <em>EMNLP 2026 Findings</em></li>
+          <li><a href="https://arxiv.org/abs/2506.20442">When Servers Meet Species</a> <em>HotCarbon 2025</em></li>
+          <li>Beyond Climate Change: a holistic framework <em>2025</em></li>
+        </ul>
+      </div>
+      <div class="dim">
+        <h3><span class="sw" style="background:var(--ink-2)"></span>Systems, learning and well-being</h3>
+        <p>Machine learning for reliable systems, and smartphone sensing for student mental health.</p>
+        <ul>
+          <li><a href="https://arxiv.org/abs/2212.05155">Upgrade duration prediction</a> (with Meta) <em>MLSys 2026, oral</em></li>
+          <li><a href="https://arxiv.org/abs/2509.23465">ViTSP</a>: VLM-guided large-scale TSP <em>ICLR 2026</em></li>
+          <li>Trivana on-device mental-health support <em>CHASE 2026</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-Computing spent decades optimizing performance and energy efficiency. I believe the next generation of computing systems must understand the physical infrastructure, natural resources, and human systems they depend on. <b>We are working to build that field.</b>
+<!-- ============ NEWS ============ -->
+<section class="block" id="news" aria-labelledby="news-h">
+  <div class="shead">
+    <h2 id="news-h">News</h2>
+    <div>
+      <ul class="news" id="news-recent"></ul>
+      <details class="more"><summary>Earlier news, 2020–2024</summary><ul class="news" id="news-old"></ul></details>
+    </div>
+  </div>
+</section>
 
-My research develops metrics, systems, and evaluation frameworks to make this vision actionable, with applications spanning <b>sustainability and mental health</b>.
+<!-- ============ PAPERS ============ -->
+<section class="block" id="papers" aria-labelledby="pap-h">
+  <div class="shead">
+    <h2 id="pap-h">Papers<small>Full author lists are on <a href="https://scholar.google.com/citations?user=hT1ZSUYAAAAJ&amp;hl=en">Google Scholar</a>.</small></h2>
+    <div>
+      <div class="filters" role="group" aria-label="Filter papers by topic" id="filters"></div>
+      <div id="publist" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
 
-</p>
+<!-- ============ LAB ============ -->
+<section class="block" id="lab" aria-labelledby="lab-h">
+  <div class="shead">
+    <h2 id="lab-h">STYLE Lab<small><strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning Lab</small></h2>
+    <div>
+      <ul class="people">
+        <li><a href="https://sthowling.github.io/">Tianyao Shi</a><span>PhD student, ECE, since Fall 2024</span></li>
+        <li><a href="https://www.linkedin.com/in/asher-sprigler/">Asher Sprigler</a><span>PhD student, ECE, since Fall 2025</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<p>
-Beyond my research, I serve as
-  <strong>Project Lead for
-    <a href="https://greensoftware.foundation/standards/swi/">Software Water Intensity (SWI)</a>
-  </strong>
-  at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation).
-  I lead a global collaborative effort with researchers and industry practitioners to develop a shared standard for measuring software’s water footprint, helping engineers and organizations make water-aware decisions about software and AI systems.
-</p>
+<!-- ============ MEDIA ============ -->
+<section class="block" id="media" aria-labelledby="media-h">
+  <div class="shead">
+    <h2 id="media-h">Media</h2>
+    <ul class="news" id="media-list"></ul>
+  </div>
+</section>
+<!-- ============ TEACHING ============ -->
+<section class="block" id="teaching" aria-labelledby="teach-h">
+  <div class="shead">
+    <h2 id="teach-h">Teaching</h2>
+    <div class="teach">
+      <div>
+        <h3>Instructor, Purdue University</h3>
+        <ul class="news">
+          <li><time>Fall 2026</time><span>ECE 69500-332, Systems for AI and Large Language Models (SYSAI)</span></li>
+          <li><time>Spring 2026</time><span>ECE 20875, Python for Data Science</span></li>
+          <li><time>Fall 2025</time><span>ECE 69500-332, Machine Learning in Cloud Computing (MLCC)</span></li>
+          <li><time>Spring 2025</time><span>ECE 20875, Python for Data Science</span></li>
+          <li><time>Fall 2024</time><span>ECE 69500-332, Machine Learning in Cloud Computing (MLCC)</span></li>
+          <li><time>Spring 2024</time><span>ECE 20875, Python for Data Science</span></li>
+          <li><time>Fall 2023</time><span>ECE 20875, Python for Data Science</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-<h2>What is New? </h2>
-
-<ul>
-
-<li><p>2026-09: Featured on the Environment Variables podcast <a href="https://shows.acast.com/environment-variables/episodes/backstage-software-water-intensity">Backstage: Software Water Intensity</a>, where I discussed the Green Software Foundation’s new Software Water Intensity initiative to standardise and measure the water footprint of software systems. Youtube link is <a href="https://www.youtube.com/watch?v=hd_SiXEUN8Y">here</a>!
-</p>
-</li>
-
-<li><p>2026-09: Gave a talk on <a href="https://drive.google.com/file/d/12X2juooa8tpqy26Te4R_4NF8INx7_kd-/view?usp=sharing">Water as a New Constraint for Sustainable Intelligent Computing</a> at the <a href="https://shonan.nii.ac.jp/seminars/251/">NII Shonan Meeting:</a> <a href="https://devopssustain.github.io/shonan251/">Green Intelligence</a> in Kanagawa, Japan!
-</p>
-</li>
-
-<li><p>2026-08: <a href="https://arxiv.org/abs/2605.27480">BIRDS</a> has been accepted as a Findings paper of <a href="https://2026.emnlp.org/">EMNLP 2026</a>! This is the first framework for characterizing biodiversity impacts of LLM serving. Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2026-06: Excited to lead Software Water Intensity project within <a href="https://greensoftware.foundation/">Green Software Foundation</a> to standardize software's water footprint measurement. See the <a href="https://greensoftware.foundation/articles/introducing-the-software-water-intensity-swi-project/">full announcement</a> and <a href="https://engineering.purdue.edu/ECE/News/2026/purdue-eces-yi-ding-leads-global-effort-to-standardize-softwares-water-footprint-measurement">ECE news</a>.
-</p>
-</li>
-
-<li><p>2026-05: Two papers on proactive mental health using smartphone sensing, a full paper and a demo paper featuring our Trivana mobile app, have been accepted to <a href="https://conferences.computer.org/chase2026/">ACM/IEEE CHASE 2026</a>! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2026-04: Gave an invited talk and joined a panel discussion on <a href="https://luma.com/50nggqqb">AI benchmarking and its environmental impact</a> at the <a href="https://9zero.com/">9Zero Climate Innovation Hub</a> at SF!
-</p>
-</li>
-
-<li><p>2026-03: Gave a webinar talk on <a href="https://www.youtube.com/watch?v=sMQql07wmOQ">Demystifying the Carbon Emissions of AI Datacenters</a>, co-sponsored by the <a href="https://isf.research.purdue.edu/event/isf-impact-series-webinar-data-center-download-how-data-centers-impact-our-grid-our-water-and-our-communities-part-2/">Hoosier Environmental Council</a> and Purdue ISF. 
-</p>
-</li>
-
-<li><p>2026-03: Excited to serve as PC Co-Chair for <a href="https://hotcarbon.org">HotCarbon 2026</a>! Consider submitting your best work on sustainable computing!
-</p>
-</li>
-
-<li><p>2026-02: Gave a talk about <a href="https://arxiv.org/abs/2508.16712">LLM quantization</a> at the <a href="https://sites.google.com/energyconsequences.com/eci-2026/">DOE/AFOSR Energy Consequences of Information Workshop</a> at Santa Fe!
-</p>
-</li>
-
-<li><p>2026-01: Our collaborative work on <a href="https://arxiv.org/abs/2212.05155">ML for maintenance job scheduling</a> with Meta is accepted to <a href="https://mlsys.org/">MLSys 2026</a>! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2026-01: Our work on <a href="https://arxiv.org/abs/2509.23465">VLM for solving TSP problems</a> is accepted to <a href="https://iclr.cc/">ICLR 2026</a>! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2026-01: First podcast with Purdue ECE Engineering Innovation on the topic <a href="https://www.youtube.com/watch?v=3e9bozl55Ck">The Hidden Cost of AI: Making Data Centers Sustainable</a>, which is fun! Also in <a href="https://apple.co/4trZiNM">Apple Podcasts</a> and <a href="https://bit.ly/3Mk21rW">Spotify</a>.
-</p>
-</li>
-
-<li><p>2026-01: Our work on <a href="https://arxiv.org/abs/2505.23970">carbon-aware caching for LLM serving</a> is accepted to <a href="https://www.sigmetrics.org/sigmetrics2026/">ACM SIGMETRICS 2026</a>! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2025-11: The <a href="https://drops.dagstuhl.de/entities/document/10.4230/DagRep.15.3.113">Manifesto</a> of the Dagstuhl Perspectives Workshop: <a href="https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/25122">Climate Change: What is Computing's Responsibility?</a> is published! My great honor to co-author with <a href="https://cacm.acm.org/news/in-memoriam-vicki-l-hanson/">Vicki L. Hanson</a>.
-</p>
-</li>
-
-<li><p>2025-10: Our work on <a href="https://arxiv.org/abs/2412.20322">carbon-efficient disaggregated speculative decoding</a> is accepted to <a href="https://www.computer.org/csdl/journal/ca">IEEE Computer Architecture Letters</a>! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2025-10: Our research on <a href="https://arxiv.org/abs/2506.20442">biodiversity impacts of computing</a> is featured on <a href="https://engineering.purdue.edu/ECE/News/2025/purdue-ece-research-reveals-how-computing-impacts-global-biodiversity">Purdue ECE Webpage</a>!
-</p>
-</li>
-
-<li><p>2025-08: Gave a talk about <a href="https://arxiv.org/abs/2506.22773">water consumption impacts</a> from AI and datacenters at the <a href="https://thewhiteriveralliance.org/programs/indiana-water-summit/">Indiana Water Summit</a>!
-</p>
-</li>
-
-<li><p>2025-06: Two <a href="https://hotcarbon.org/">HotCarbon'25</a> papers accepted! We take a unique perspective by diving into water and biodiversity impacts of computing! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2025-05: <a href="https://aclanthology.org/2025.acl-long.519/">FUEL</a> on benchmarking environmental impacts of LLM serving is accepted to <a href="https://2025.aclweb.org/">ACL 2025 Main conference</a>! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2025-04: SSL-SE-EEG on robust learning unlabeled EEG data is accepted to <a href="https://embc.embs.org/2025">IEEE EMBC 2025</a>! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2025-03: <a href="https://dl.acm.org/doi/10.1145/3679240.3734630">EnsembleCI</a> is accepted to <a href="https://energy.acm.org/conferences/eenergy/2025/index.php">ACM e-Energy 2025</a>! It is the state-of-the-art average carbon intensity forecasting tool with the best prediction accuracy. Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2025-02: <a href="https://dl.acm.org/doi/10.1145/3721201.3721372">I-HOPE</a> on personalized mental health prediction for college students is accepted to <a href="https://conferences.computer.org/chase2025/">ACM/IEEE CHASE 2025</a>! Congrats to all the authors!
-</p>
-</li>
-
-<li><p>2025-01: Our paper on exploring college students' well-being through smartphone behaviors is accepted to <a href="https://conf.researchr.org/track/mobilesoft-2025/mobilesoft-2025-research-track">MOBILESoft 2025</a>! Congrats to all the authors!
-</p>
-</li>
-<li><p>2024-12: Congratulations to Gavin Fortwendel for winning <a href="https://www.purdue.edu/undergrad-research/conferences/fall/archive/past-winners.php">1st Place in Research Talk in CoE at Fall 2024 Undergrad Research Expo</a> with his DUIRI project on sustainable LLM serving! 
-</p>
-</li>
-<li><p>2024-10: Received the <a href="https://www.purdue.edu/research/oevprp/funding-and-grant-writing/funding/seed-funding-for-high-impact-review-papers.php">Seed Funding for High-Impact Review Papers (2024)</a> with Inez Hua! 
-</p>
-</li>
-<li><p>2024-10: One <a href="https://www.purdue.edu/discoverypark/duri/">DUIRI</a> undergrad research internship proposal has been accepted! The topic is synthesizing facility-level water consumption datasets in computing. Purdue undergrads are encouraged to apply <a href="https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&id=1164">here</a>! 
-</p>
-</li>
-<li><p>2024-09: Position paper on <a href="hhttps://ieeexplore.ieee.org/document/10765824">sustainable LLM serving</a> is accepted to <a href="https://www.igscc.org/igsc24-schedule">IGSC'24</a>!  
-</p>
-</li>
-<li><p>2024-07: Two <a href="https://hotcarbon.org/">HotCarbon'24</a> papers accepted! One focuses on uncertainty-aware datacenter decarbonization, and the other is about sustainable LLMs. 
-</p>
-</li>
-<li><p>2024-06: Two <a href="https://www.purdue.edu/discoverypark/duri/">DUIRI</a> undergrad research internship proposals have been accepted! One focuses on LCA for sustainable AI computing, and the other examines energy use and carbon emissions in training autonomous vehicles. Purdue undergrads are encouraged to apply <a href="https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&id=1092">here</a> and <a href="https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&id=1100">here</a>! 
-</p>
-</li>
-<li><p>2024-06: Applications for <a href="https://nsf-desc-2024.github.io/">the NSF Workshop on Sustainable Computing</a> are open. Submit your applications <a href="https://nsf-desc-2024.github.io/application/">here</a>!
-</p>
-</li>
-<li><p>2024-04-18:  <a href="https://engineering.purdue.edu/CE/People/ptProfile?resource_id=2057">Inez Hua</a> and I will oragnize an <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2413870&HistoricalAwards=false">NSF Sustainability in Computing Workshop</a> focusing on AI computing, water, and biodiversity. Thank NSF for the support!
-</p>
-</li>
-<li><p>2023-08-14: Joined <a href="https://engineering.purdue.edu/ECE">Purdue ECE</a> as an Assistant Professor.
-</p>
-</li>
-<li><p>2022-08-16: Gave a talk at <a href="https://fbresearchevents.bevylabs.com/events/details/facebook-research-meta-research-events-presents-infrastructure-data-science-faculty-workshop-at-kdd-2022/">Meta Infrastructure Data Science Faculty Workshop</a> at KDD'22, DC.
-</p>
-</li>
-<li><p>2022-06-16: <a href="https://arxiv.org/abs/2202.12924">CAFQA</a> accepted to ASPLOS'23. I introduced Bayesian optimization to search the Clifford ansatz efficiently for quantum accuracy.
-</p>
-</li>
-<li><p>2022-04-08: <a href="https://arxiv.org/abs/1908.03531">Minimax designs</a> for long-term causal effects accepted to Biometrika, a top theoretical statistics journal.
-</p>
-</li>
-<li><p>2022-01-14: <a href="https://arxiv.org/abs/2203.08339">NURD</a> for online datacenter straggler prediction accepted to MLSys'22.
-</p>
-</li>
-<li><p>2021-08-17: Won <a href="https://research.fb.com/blog/2021/08/announcing-the-winners-of-the-2021-statistics-for-improving-insights-models-and-decisions-request-for-proposals/">Meta Research Award</a> on Statistics for Improving Insights, Models, and Decisions.
-</p>
-</li>
-<li><p>2021-07-29: <a href="https://arxiv.org/abs/2112.06148">Programming with Neural Surrogates of Programs</a> accepted to Onward!'21.
-</p>
-</li>
-<li><p>2021-05-20: <a href="paper/FSE2021.pdf">GIL</a> for generalizable and interpretable configuration extrapolation accepted to ESEC/FSE'21.
-</p>
-</li>
-<li><p>2021-03-18: CIFellows Project Spotlight on <a href="https://cccblog.org/2021/03/18/cifellows-spotlight-improving-system-efficiency-and-reliability-with-causal-learning/">CCC Blog</a> and <a href="https://cra.org/cifellows-spotlight-improving-system-efficiency-and-reliability-with-causal-learning/">CRA Bulletin</a>!
-</p>
-</li>
-<li><p>2021-01-04: Start my postdoc at PSG, MIT CSAIL!
-</p>
-</li>
-<li><p>2020-11-09: Attended <a href="https://www2.eecs.berkeley.edu/risingstars/2020/participants/ding.shtml">EECS Rising Stars Workshop</a> at UC Berkeley.
-</p>
-</li>
-<li><p>2020-11-03: Successfully defended my Ph.D. thesis!
-</p>
-</li>
-<li><p>2020-07-21: Selected as a <a href="https://www.cccblog.org/2020/09/14/announcing-the-2020-computing-innovation-fellows/?utm_source=feedblitz&amp;utm_medium=FeedBlitzRss&amp;utm_campaign=cccblog">2020 Computing Innovation Fellow</a> by CRA/CCC!
-</p>
-</li>
-</ul>
-
-<!-- <div id="footer">
-<div id="footer-text">
-Page generated 2023-09-19 19:04:46 EDT, by <a href="https://github.com/wsshin/jemdoc_mathjax" target="blank">jemdoc+MathJax</a>.
-</div> -->
+<footer>
+  <span>This page has transferred <span id="weight">—</span> to you. <a href="#">Back to top</a></span>
+  <span>Updated November 2026</span>
+</footer>
 </div>
-</td>
-</tr>
-</table>
+
+<script>
+(() => {
+  /* ---------- Data: BIRDS Table 1 (per kWh, 100-yr) ---------- */
+  const GRIDS = {
+    california:{name:"California", c:1.98e-1, w:5.58e-3, ta:6.52e-5, pof:1.57e-4},
+    uk:        {name:"United Kingdom", c:1.59e-1, w:1.71e-3, ta:1.72e-4, pof:2.14e-4},
+    france:    {name:"France", c:4.02e-2, w:6.40e-3, ta:1.54e-4, pof:1.53e-4},
+    norway:    {name:"Norway", c:1.06e-2, w:2.38e-2, ta:2.08e-5, pof:1.60e-5}
+  };
+  const PHI = {c:2.80e-9, w:1.35e-8, ta:2.12e-7, pof:1.29e-7};   // ReCiPe 2016, 100-yr
+  const KWH_PER_GB = 0.114;
+  const PATH = [
+    {k:"c",   label:"Climate change", color:"var(--carbon)"},
+    {k:"w",   label:"Water use",      color:"var(--water)"},
+    {k:"ta",  label:"Acidification",  color:"var(--energy)"},
+    {k:"pof", label:"Ozone formation",color:"var(--bio)"}
+  ];
+  const bioPerKwh = g => PATH.reduce((s,p)=>s+g[p.k]*PHI[p.k],0);
+
+  /* ---------- State ---------- */
+  const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  let grid = GRIDS[store.get("yd-grid")] ? store.get("yd-grid") : "california";
+  const coarse = matchMedia("(pointer: coarse)").matches && Math.min(screen.width,screen.height) < 820;
+  let watts = parseFloat(store.get("yd-dev")) || (coarse ? 1.5 : 20);
+  let cmpKey = "c";
+
+  /* ---------- Measurements ---------- */
+  let bytes = 0;
+  const seen = new Set();
+  const add = e => { if (seen.has(e)) return; seen.add(e); bytes += (e.transferSize || 0); };
+  try {
+    performance.getEntriesByType("navigation").forEach(add);
+    performance.getEntriesByType("resource").forEach(add);
+    new PerformanceObserver(l => l.getEntries().forEach(add)).observe({type:"resource", buffered:true});
+  } catch(e) {}
+  if (!bytes) bytes = new Blob([document.documentElement.outerHTML]).size; // fallback: page size
+
+  let visibleMs = 0, last = performance.now();
+  const visible = () => document.visibilityState === "visible";
+
+  /* ---------- Formatting ---------- */
+  const sig = (x,d=3) => { if (x===0) return "0"; const s = x.toPrecision(d); return Number(s).toLocaleString(undefined,{maximumSignificantDigits:d}); };
+  const scale = (x, units) => { for (const [f,u] of units) if (x >= f) return sig(x/f)+" "+u; const [f,u]=units[units.length-1]; return sig(x/f)+" "+u; };
+  const fmtE = kwh => scale(kwh, [[1,"kWh"],[1e-3,"Wh"],[1e-6,"mWh"],[1e-9,"µWh"]]);
+  const fmtC = kg  => scale(kg,  [[1,"kg"],[1e-3,"g"],[1e-6,"mg"],[1e-9,"µg"]]);
+  const fmtW = m3  => scale(m3*1000, [[1,"L"],[1e-3,"mL"],[1e-6,"µL"]]);
+  const SUP = {"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+  const sci = x => { if (!x) return "0"; const e = Math.floor(Math.log10(x)); const m = x/Math.pow(10,e); return m.toFixed(3)+" × 10"+String(e).replace(/./g,ch=>SUP[ch]); };
+  const fmtBytes = b => b>=1e6 ? sig(b/1e6)+" MB" : sig(b/1e3)+" kB";
+
+  /* ---------- Compute ---------- */
+  function totals(gKey){
+    const g = GRIDS[gKey];
+    const kwh = (bytes/1e9)*KWH_PER_GB + watts*(visibleMs/3.6e9);
+    return {kwh, c:kwh*g.c, w:kwh*g.w, b:kwh*bioPerKwh(g)};
+  }
+
+  /* ---------- Build controls ---------- */
+  const $ = id => document.getElementById(id);
+  $("grids").innerHTML = Object.entries(GRIDS).map(([k,g]) =>
+    `<label><input type="radio" name="grid" value="${k}"><span>${g.name}<small>${Math.round(g.c*1000)} g CO₂e/kWh</small></span></label>`).join("");
+  document.querySelectorAll('input[name=grid]').forEach(r => { r.checked = r.value===grid; r.addEventListener("change", () => { grid=r.value; store.set("yd-grid",grid); paintStatic(); tick(true); }); });
+  document.querySelectorAll('input[name=dev]').forEach(r => { r.checked = parseFloat(r.value)===watts; r.addEventListener("change", () => { watts=parseFloat(r.value); store.set("yd-dev",String(watts)); tick(true); }); });
+  $("cmpctl").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; cmpKey=b.dataset.k; $("cmpctl").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); tick(true); });
+
+  $("ttable").innerHTML = Object.values(GRIDS).map(g =>
+    `<tr><td>${g.name}</td><td>${g.c.toExponential(2)}</td><td>${g.w.toExponential(2)}</td><td>${g.ta.toExponential(2)}</td><td>${g.pof.toExponential(2)}</td><td>${bioPerKwh(g).toExponential(2)}</td></tr>`).join("");
+
+  function paintStatic(){
+    const g = GRIDS[grid], tot = bioPerKwh(g);
+    $("s-g").textContent = g.name;
+    $("mixbar").innerHTML = PATH.map(p => `<i style="width:${(g[p.k]*PHI[p.k]/tot*100).toFixed(2)}%;background:${p.color}"></i>`).join("");
+    $("mixbar").setAttribute("aria-label", PATH.map(p=>`${p.label} ${Math.round(g[p.k]*PHI[p.k]/tot*100)}%`).join(", "));
+    $("mixlegend").innerHTML = PATH.map(p => `<li><span class="sw" style="background:${p.color}"></span>${p.label} ${Math.round(g[p.k]*PHI[p.k]/tot*100)}%</li>`).join("");
+  }
+
+  const fmtBy = {c:fmtC, w:fmtW, b:sci};
+  function paintCompare(){
+    const vals = Object.keys(GRIDS).map(k => [k, totals(k)[cmpKey]]);
+    const max = Math.max(...vals.map(v=>v[1])) || 1, min = Math.min(...vals.map(v=>v[1]));
+    const color = {c:"var(--carbon)", w:"var(--water)", b:"var(--bio)"}[cmpKey];
+    $("rows").innerHTML = vals.map(([k,v]) =>
+      `<div class="row${k===grid?" sel":""}"><span class="name">${GRIDS[k].name}${v===min?'<span class="best">lowest</span>':""}</span><span class="track"><span class="fill" style="display:block;width:${(v/max*100).toFixed(1)}%;background:${color}"></span></span><span class="val">${fmtBy[cmpKey](v)}</span></div>`).join("");
+  }
+
+  /* ---------- Loop ---------- */
+  let lastPaint = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(force){
+    const now = performance.now();
+    if (visible()) visibleMs += now - last;
+    last = now;
+    if (!force && now - lastPaint < (reduce ? 1000 : 250)) return;
+    lastPaint = now;
+    const t = totals(grid);
+    $("s-e").textContent = fmtE(t.kwh);
+    $("s-c").textContent = fmtC(t.c);
+    $("s-w").textContent = fmtW(t.w);
+    $("s-b").textContent = sci(t.b);
+    $("m-e").textContent = fmtE(t.kwh);
+    $("m-c").textContent = fmtC(t.c);
+    $("m-w").textContent = fmtW(t.w);
+    $("m-b").textContent = sci(t.b);
+    $("weight").textContent = fmtBytes(bytes);
+    paintCompare();
+  }
+  function loop(){ tick(false); if (visible()) requestAnimationFrame(loop); }
+  function setStatus(){
+    const on = visible();
+    document.getElementById("status").classList.toggle("live", on);
+    $("status-text").textContent = on ? "Counting while this tab is visible." : "Paused while this tab is hidden.";
+  }
+  document.addEventListener("visibilitychange", () => { tick(true); last = performance.now(); setStatus(); if (visible()) requestAnimationFrame(loop); });
+  paintStatic(); setStatus(); tick(true); requestAnimationFrame(loop);
+
+  /* ---------- News ---------- */
+  const NEWS = [
+    ["2026-09","Featured on the Environment Variables podcast: <a href='https://shows.acast.com/environment-variables/episodes/backstage-software-water-intensity'>Backstage: Software Water Intensity</a> (also on <a href='https://www.youtube.com/watch?v=hd_SiXEUN8Y'>YouTube</a>)."],
+    ["2026-09","Gave a talk, <a href='https://drive.google.com/file/d/12X2juooa8tpqy26Te4R_4NF8INx7_kd-/view?usp=sharing'>Water as a New Constraint for Sustainable Intelligent Computing</a>, at the <a href='https://shonan.nii.ac.jp/seminars/251/'>NII Shonan Meeting</a>: <a href='https://devopssustain.github.io/shonan251/'>Green Intelligence</a>, Japan."],
+    ["2026-08","<a href='https://arxiv.org/abs/2605.27480'>BIRDS</a>, on the biodiversity impact of LLM serving, was accepted to <a href='https://2026.emnlp.org/'>EMNLP 2026</a> Findings."],
+    ["2026-06","Started leading the Software Water Intensity project at the <a href='https://greensoftware.foundation/'>Green Software Foundation</a> (part of the Linux Foundation). See the <a href='https://greensoftware.foundation/articles/introducing-the-software-water-intensity-swi-project/'>full announcement</a> and <a href='https://engineering.purdue.edu/ECE/News/2026/purdue-eces-yi-ding-leads-global-effort-to-standardize-softwares-water-footprint-measurement'>ECE news</a>."],
+    ["2026-05","Two mental-health papers on smartphone sensing, including the Trivana app, were accepted to <a href='https://conferences.computer.org/chase2026/'>ACM/IEEE CHASE 2026</a>."],
+    ["2026-04","Gave an invited talk and joined a panel on <a href='https://luma.com/50nggqqb'>AI benchmarking and its environmental impact</a> at <a href='https://9zero.com/'>9Zero Climate Innovation Hub</a>, San Francisco."],
+    ["2026-03","Gave a webinar, <a href='https://www.youtube.com/watch?v=sMQql07wmOQ'>Demystifying the Carbon Emissions of AI Datacenters</a>, with the <a href='https://isf.research.purdue.edu/event/isf-impact-series-webinar-data-center-download-how-data-centers-impact-our-grid-our-water-and-our-communities-part-2/'>Hoosier Environmental Council</a>. Named program co-chair of <a href='https://hotcarbon.org'>HotCarbon 2026</a>."],
+    ["2026-02","Talked about <a href='https://arxiv.org/abs/2508.16712'>LLM quantization</a> at the <a href='https://sites.google.com/energyconsequences.com/eci-2026/'>DOE/AFOSR Energy Consequences of Information Workshop</a>."],
+    ["2026-01","Papers accepted: <a href='https://arxiv.org/abs/2212.05155'>ML for maintenance job scheduling</a> (with Meta) at <a href='https://mlsys.org/'>MLSys 2026</a>, a <a href='https://arxiv.org/abs/2509.23465'>VLM for solving TSP problems</a> at <a href='https://iclr.cc/'>ICLR 2026</a>, and <a href='https://arxiv.org/abs/2505.23970'>carbon-aware caching for LLM serving</a> at <a href='https://www.sigmetrics.org/sigmetrics2026/'>ACM SIGMETRICS 2026</a>."],
+    ["2026-01","Podcast: <a href='https://www.youtube.com/watch?v=3e9bozl55Ck'>The Hidden Cost of AI: Making Data Centers Sustainable</a> (<a href='https://apple.co/4trZiNM'>Apple Podcasts</a>, <a href='https://bit.ly/3Mk21rW'>Spotify</a>)."],
+    ["2025-11","Published the <a href='https://drops.dagstuhl.de/entities/document/10.4230/DagRep.15.3.113'>manifesto</a> of the <a href='https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/25122'>Dagstuhl Perspectives Workshop: Climate Change: What is Computing's Responsibility?</a>, co-authored with the late <a href='https://cacm.acm.org/news/in-memoriam-vicki-l-hanson/'>Vicki L. Hanson</a>."],
+    ["2025-10","<a href='https://arxiv.org/abs/2412.20322'>Carbon-efficient disaggregated speculative decoding</a> was accepted to <a href='https://www.computer.org/csdl/journal/ca'>IEEE Computer Architecture Letters</a>. Our work on the <a href='https://arxiv.org/abs/2506.20442'>biodiversity impacts of computing</a> was featured on the <a href='https://engineering.purdue.edu/ECE/News/2025/purdue-ece-research-reveals-how-computing-impacts-global-biodiversity'>Purdue ECE webpage</a>."],
+    ["2025-08","Talked about the <a href='https://arxiv.org/abs/2506.22773'>water consumption impacts</a> of AI and data centres at the <a href='https://thewhiteriveralliance.org/programs/indiana-water-summit/'>Indiana Water Summit</a>."],
+    ["2025-06","Two <a href='https://hotcarbon.org/'>HotCarbon'25</a> papers, on water and on biodiversity impacts."],
+    ["2025-05","<a href='https://aclanthology.org/2025.acl-long.519/'>FUEL</a>, a benchmark for the environmental impact of LLM serving, was accepted to the <a href='https://2025.aclweb.org/'>ACL 2025 main conference</a>."],
+    ["2025-04","SSL-SE-EEG, on learning from unlabelled EEG, was accepted to <a href='https://embc.embs.org/2025'>IEEE EMBC 2025</a>."],
+    ["2025-03","<a href='https://dl.acm.org/doi/10.1145/3679240.3734630'>EnsembleCI</a>, for carbon-intensity forecasting, was accepted to <a href='https://energy.acm.org/conferences/eenergy/2025/index.php'>ACM e-Energy 2025</a>."],
+    ["2025-02","<a href='https://dl.acm.org/doi/10.1145/3721201.3721372'>I-HOPE</a>, on predicting college student mental health, was accepted to <a href='https://conferences.computer.org/chase2025/'>ACM/IEEE CHASE 2025</a>."],
+    ["2025-01","A paper on college student well-being from smartphone behaviour was accepted to <a href='https://conf.researchr.org/track/mobilesoft-2025/mobilesoft-2025-research-track'>MOBILESoft 2025</a>."]
+  ];
+  const OLD = [
+    ["2024-12","Gavin Fortwendel won <a href='https://www.purdue.edu/undergrad-research/conferences/fall/archive/past-winners.php'>1st Place in Research Talk in CoE at the Fall 2024 Undergrad Research Expo</a>."],
+    ["2024-10","Received <a href='https://www.purdue.edu/research/oevprp/funding-and-grant-writing/funding/seed-funding-for-high-impact-review-papers.php'>Seed Funding for High-Impact Review Papers (2024)</a> with Inez Hua. A <a href='https://www.purdue.edu/discoverypark/duri/'>DUIRI</a> internship on facility-level water datasets was accepted (<a href='https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&amp;id=1164'>project</a>)."],
+    ["2024-09","A position paper on <a href='https://ieeexplore.ieee.org/document/10765824'>sustainable LLM serving</a> was accepted to <a href='https://www.igscc.org/igsc24-schedule'>IGSC'24</a>."],
+    ["2024-07","Two <a href='https://hotcarbon.org/'>HotCarbon'24</a> papers, on data-centre decarbonization and sustainable LLMs."],
+    ["2024-06","Two <a href='https://www.purdue.edu/discoverypark/duri/'>DUIRI</a> internship proposals were accepted: <a href='https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&amp;id=1092'>LCA for sustainable AI</a> and <a href='https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&amp;id=1100'>energy use in autonomous-vehicle training</a>. Applications opened for the <a href='https://nsf-desc-2024.github.io/'>NSF Workshop on Sustainable Computing</a> (<a href='https://nsf-desc-2024.github.io/application/'>apply here</a>)."],
+    ["2024-04","Announced the <a href='https://www.nsf.gov/awardsearch/showAward?AWD_ID=2413870&amp;HistoricalAwards=false'>NSF Sustainability in Computing Workshop</a>, organized with <a href='https://engineering.purdue.edu/CE/People/ptProfile?resource_id=2057'>Inez Hua</a>."],
+    ["2023-08","Joined <a href='https://engineering.purdue.edu/ECE'>Purdue ECE</a> as an Assistant Professor."],
+    ["2022-08","Gave a talk at the <a href='https://fbresearchevents.bevylabs.com/events/details/facebook-research-meta-research-events-presents-infrastructure-data-science-faculty-workshop-at-kdd-2022/'>Meta Infrastructure Data Science Faculty Workshop</a> at KDD 2022."],
+    ["2022-06","<a href='https://arxiv.org/abs/2202.12924'>CAFQA</a> was accepted to ASPLOS 2023."],
+    ["2022-04","<a href='https://arxiv.org/abs/1908.03531'>Minimax designs</a> for long-term causal effects was accepted to Biometrika."],
+    ["2022-01","<a href='https://arxiv.org/abs/2203.08339'>NURD</a>, for data-centre straggler prediction, was accepted to MLSys 2022."],
+    ["2021-08","Received a <a href='https://research.fb.com/blog/2021/08/announcing-the-winners-of-the-2021-statistics-for-improving-insights-models-and-decisions-request-for-proposals/'>Meta Research Award</a>."],
+    ["2021-07","<a href='https://arxiv.org/abs/2112.06148'>Programming with Neural Surrogates of Programs</a> was accepted to Onward! 2021."],
+    ["2021-05","<a href='paper/FSE2021.pdf'>GIL</a>, for configuration extrapolation, was accepted to ESEC/FSE 2021."],
+    ["2021-03","CIFellows spotlight on the <a href='https://cccblog.org/2021/03/18/cifellows-spotlight-improving-system-efficiency-and-reliability-with-causal-learning/'>CCC Blog</a> and <a href='https://cra.org/cifellows-spotlight-improving-system-efficiency-and-reliability-with-causal-learning/'>CRA Bulletin</a>."],
+    ["2021-01","Started my postdoc at <a href='https://www.csail.mit.edu/'>MIT CSAIL</a>."],
+    ["2020-11","Defended my Ph.D. thesis and attended the <a href='https://www2.eecs.berkeley.edu/risingstars/2020/participants/ding.shtml'>EECS Rising Stars Workshop</a> at UC Berkeley."],
+    ["2020-07","Selected as a <a href='https://www.cccblog.org/2020/09/14/announcing-the-2020-computing-innovation-fellows/'>2020 Computing Innovation Fellow</a>."]
+  ];
+  const MEDIA = [
+    ["2026-11","Green Software Foundation","Why Does the Same Liter of Water Need Two Different Metrics?","https://greensoftware.foundation/articles/why-does-the-same-liter-of-water-need-two-different-metrics/"],
+    ["2026-09","Green Software Foundation","Podcast: Environment Variables Backstage: Software Water Intensity","https://www.youtube.com/watch?v=hd_SiXEUN8Y"],
+    ["2026-07","Green Software Foundation","Measuring Software's Water Footprint: A Conversation with SWI Project Lead Yi Ding","https://greensoftware.foundation/articles/measuring-water-impacts-a-conversation-with-swi-project-lead-yi-ding/"],
+    ["2026-06","Purdue ECE News","Purdue ECE's Yi Ding leads global effort to standardize software's water footprint measurement","https://engineering.purdue.edu/ECE/News/2026/purdue-eces-yi-ding-leads-global-effort-to-standardize-softwares-water-footprint-measurement"],
+    ["2026-06","Green Software Foundation","Introducing the Software Water Intensity (SWI) Project","https://greensoftware.foundation/articles/introducing-the-software-water-intensity-swi-project/"],
+    ["2026-03","Bloomberg Government","Texas Water Strain Raises Questions for Data Center Boom","https://news.bloomberglaw.com/bloomberg-government-news/texas-water-strain-raises-questions-for-data-center-boom"],
+    ["2026-01","Purdue ECE","Podcast: The Hidden Cost of AI: Making Data Centers Sustainable","https://www.youtube.com/watch?v=3e9bozl55Ck"],
+    ["2025-11","Grist","How to make data centers less thirsty","https://grist.org/energy/how-to-make-data-centers-less-thirsty/"],
+    ["2025-10","Purdue ECE News","Purdue ECE research reveals how computing impacts global biodiversity","https://engineering.purdue.edu/ECE/News/2025/purdue-ece-research-reveals-how-computing-impacts-global-biodiversity"],
+    ["2025-10","Texas Tribune","Economic boom or environmental disaster? Rural Texas grapples with pros, cons of data centers","https://www.texastribune.org/2025/10/02/rural-texas-data-centers-water/"],
+    ["2025-09","Texas Tribune","Data centers are thirsty for Texas' water, but state planners don't know how much they will need","https://www.texastribune.org/2025/09/25/texas-data-center-water-use/"],
+    ["2025-09","Green Web Foundation","Spain's data centre law: supporting local groups in the public consultation","https://www.thegreenwebfoundation.org/news/spains-data-centre-law-supporting-local-groups-in-the-public-consultation/"],
+    ["2025-08","Texas Public Radio","Big Tech's big thirst — AI's demand for Texas water","https://www.tpr.org/environment/2025-08-15/big-techs-big-thirst-ais-demand-for-texas-water"],
+    ["2025-07","NZ Herald","Companies focus on ways of achieving energy efficiency as consumption keeps increasing","https://www.nzherald.co.nz/world/companies-focus-on-ways-of-achieving-energy-efficiency-as-consumption-keeps-increasing/TFNBHB2PMRH5ZM726GYS4OUHV4/"],
+    ["2025-07","Barron's","Tech Giants Scramble To Meet AI's Looming Energy Crisis","https://www.barrons.com/news/tech-giants-scramble-to-meet-ai-s-looming-energy-crisis-1b09383d"]
+  ];
+  const fmtMonth = s => { const [y,m]=s.split("-"); return new Date(+y,+m-1).toLocaleString("en",{month:"short"})+" "+y; };
+  const newsHTML = a => a.map(([d,t]) => `<li><time datetime="${d}">${fmtMonth(d)}</time><span>${t}</span></li>`).join("");
+  $("news-recent").innerHTML = newsHTML(NEWS);
+  $("news-old").innerHTML = newsHTML(OLD);
+  $("media-list").innerHTML = MEDIA.map(([d,o,t,u]) => `<li><time datetime="${d}">${fmtMonth(d)}</time><span><a href="${u}">${t}</a><span class="src">${o}</span></span></li>`).join("");
+
+  /* ---------- Papers (add authors/links in the a/u fields) ---------- */
+  const TOPICS = {sus:["Sustainability","var(--bio)"], sys:["Systems and ML","var(--carbon)"], hlth:["Health","var(--water)"], fnd:["Foundations","var(--ink-2)"]};
+  const PUBS = [
+    {"y": 2026, "t": "BIRDS: Characterizing and Understanding Biodiversity Impact of Large Language Model Serving", "s": "EMNLP'26", "f": "Findings of The 2026 Conference on Empirical Methods in Natural Language Processing", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2605.27480"]], "a": "Tianyao Shi, Yi Ding"},
+    {"y": 2026, "t": "Cost-aware Duration Prediction for Software Upgrades in Datacenters", "s": "MLSys'26 (Oral)", "f": "The 9th Annual Conference on Machine Learning and Systems", "k": "sys", "l": [["OpenReview", "https://openreview.net/forum?id=l72e5oROLT"], ["PDF", "https://mlsys.org/virtual/2026/oral/3765"]], "a": ""},
+    {"y": 2026, "t": "Cache Your Prompt When It's Green — Carbon-Aware Caching for Large Language Model Serving", "s": "SIGMETRICS'26", "f": "ACM on Measurement and Analysis of Computer Systems (POMACS)", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2505.23970"], ["PDF", "https://dl.acm.org/doi/10.1145/3788087"]], "a": ""},
+    {"y": 2026, "t": "ViTSP: A Vision Language Models Guided Framework for Large-Scale Traveling Salesman Problems", "s": "ICLR'26", "f": "The 14th International Conference on Learning Representations", "k": "sys", "l": [["arXiv", "https://arxiv.org/abs/2509.23465"], ["PDF", "https://openreview.net/forum?id=2LoaiaGKuV"]], "a": ""},
+    {"y": 2026, "t": "Benchmarking Energy and Carbon Tracking Tools for Neural Network Workloads: A Survey of ANN, DNN, and CNN Models", "s": "IEEE Access'26", "f": "IEEE Access", "k": "sus", "l": [["Paper", "https://ieeexplore.ieee.org/document/11804310"]], "a": ""},
+    {"y": 2026, "t": "From Detection to Forecasting: An Empirical Study of College Student Mental Health Using Smartphone Sensing", "s": "CHASE'26", "f": "IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies", "k": "hlth", "l": [["Paper", "https://ieeexplore.ieee.org/document/11668061"]], "a": ""},
+    {"y": 2026, "t": "Demo: Trivana: On-Device Multimodal Forecasting and LLM-Driven Mental Health Support", "s": "CHASE'26", "f": "IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies", "k": "hlth", "l": [["arXiv", "https://arxiv.org/abs/2503.08002"]], "a": ""},
+    {"y": 2026, "t": "Personalization Matters: Benchmarking ML, DL and LLMs for Mental Health Forecasting from Smartphone Sensing Data", "s": "UMAP'26", "f": "The 34th ACM International Conference on User Modeling, Adaptation and Personalization (LBR Track)", "k": "hlth", "l": [["arXiv", "https://arxiv.org/abs/2601.03603"]], "a": ""},
+    {"y": 2025, "t": "Disaggregated Speculative Decoding for Carbon-Efficient LLM Serving", "s": "CAL'25", "f": "IEEE Computer Architecture Letters", "k": "sus", "l": [["Paper", "https://ieeexplore.ieee.org/abstract/document/11230830"]], "a": ""},
+    {"y": 2025, "t": "Unveiling Environmental Impacts of Large Language Model Serving: A Functional Unit View", "s": "ACL'25", "f": "The 63rd Annual Meeting of the Association for Computational Linguistics", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2502.11256"], ["ACL Anthology", "https://aclanthology.org/2025.acl-long.519/"]], "a": ""},
+    {"y": 2025, "t": "When Servers Meet Species: A Fab-to-Grave Lens on Computing's Biodiversity Impact", "s": "HotCarbon'25 / EIR'25", "f": "The 4th Workshop on Sustainable Computer Systems; ACM SIGENERGY Energy Informatics Review", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2506.20442"], ["PDF", "https://y-ding.github.io/paper/HotCarbon25-Biodiversity.pdf"], ["Slides", "https://y-ding.github.io/slides/hotcarbon25-biodiversity.pdf"], ["Purdue ECE News", "https://engineering.purdue.edu/ECE/News/2025/purdue-ece-research-reveals-how-computing-impacts-global-biodiversity"]], "a": ""},
+    {"y": 2025, "t": "Not All Water Consumption Is Equal: A Water Stress Weighted Metric for Sustainable Computing", "s": "HotCarbon'25 / EIR'25", "f": "The 4th Workshop on Sustainable Computer Systems; ACM SIGENERGY Energy Informatics Review", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2506.22773"], ["PDF", "https://y-ding.github.io/paper/HotCarbon25-SCARF.pdf"], ["Slides", "https://y-ding.github.io/slides/hotcarbon25-water.pdf"], ["Grist", "https://grist.org/energy/how-to-make-data-centers-less-thirsty/"], ["Texas Tribune", "https://www.texastribune.org/2025/09/25/texas-data-center-water-use/"], ["Texas Public Radio", "https://www.tpr.org/environment/2025-08-15/big-techs-big-thirst-ais-demand-for-texas-water"], ["Green Software Foundation", "https://www.linkedin.com/posts/green-software-foundation_not-all-water-consumption-is-equal-a-water-activity-7367179218721337345-3BcW"], ["Green Web Foundation", "https://www.thegreenwebfoundation.org/news/spains-data-centre-law-supporting-local-groups-in-the-public-consultation/"]], "a": ""},
+    {"y": 2025, "t": "EnsembleCI: Ensemble Learning for Carbon Intensity Forecasting", "s": "e-Energy'25", "f": "The 16th ACM International Conference on Future and Sustainable Energy Systems", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2505.01959"], ["PDF", "https://y-ding.github.io/paper/eenergy25-47.pdf"]], "a": ""},
+    {"y": 2025, "t": "SSL-SE-EEG: A Framework for Robust Learning from Unlabeled EEG Data with Self-Supervised Learning and Squeeze-Excitation Networks", "s": "EMBC'25", "f": "The 47th Annual International Conference of the IEEE Engineering in Medicine and Biology Society", "k": "hlth", "l": [["PDF", "https://y-ding.github.io/paper/EMBC2025.pdf"], ["Conference", "https://embc.embs.org/2025/"]], "a": ""},
+    {"y": 2025, "t": "Predicting and Understanding College Student Mental Health with Interpretable Machine Learning", "s": "CHASE'25", "f": "IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies", "k": "hlth", "l": [["PDF", "https://y-ding.github.io/paper/CHASE2025.pdf"], ["arXiv", "https://arxiv.org/abs/2503.08002"]], "a": ""},
+    {"y": 2025, "t": "Unlocking Mental Health: Exploring College Students' Well-being through Smartphone Behaviors", "s": "MOBILESoft'25", "f": "IEEE/ACM 11th International Conference on Mobile Software Engineering and Systems", "k": "hlth", "l": [["arXiv", "https://arxiv.org/abs/2502.08766"]], "a": ""},
+    {"y": 2025, "t": "Beyond Climate Change: A Holistic Framework for Evaluating the Environmental Impact of Computing Systems", "s": "EM'25", "f": "The Magazine for Environmental Managers, Air &amp; Waste Management Association (A&amp;WMA)", "k": "sus", "l": [["PDF", "https://y-ding.github.io/paper/EM2025.pdf"], ["Issue", "https://www.awma.org/emcurrentissue"]], "a": ""},
+    {"y": 2025, "t": "Climate Change: What is Computing's Responsibility?", "s": "Dagstuhl'25", "f": "Dagstuhl Perspectives Workshop 25122, Schloss Dagstuhl – Leibniz-Zentrum für Informatik", "k": "sus", "l": [["PDF", "https://drops.dagstuhl.de/storage/03dagstuhl-manifestos/volume011/issue01/DagMan.11.1.1/DagMan.11.1.1.pdf"]], "a": ""},
+    {"y": 2024, "t": "Sustainable LLM Serving: Environmental Implications, Challenges, and Opportunities", "s": "IGSC'24 (Invited)", "f": "The 15th International Green and Sustainable Computing Conference", "k": "sus", "l": [["PDF", "https://y-ding.github.io/paper/IGSC2024.pdf"], ["IEEE", "https://ieeexplore.ieee.org/document/10765824"]], "a": ""},
+    {"y": 2024, "t": "Uncertainty-Aware Decarbonization for Datacenters", "s": "HotCarbon'24 / EIR'24", "f": "The 3rd Workshop on Sustainable Computer Systems; ACM SIGENERGY Energy Informatics Review", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2407.02390"], ["Slides", "https://y-ding.github.io/slides/hotcatbon24-uncertainty.pdf"]], "a": ""},
+    {"y": 2024, "t": "Towards Sustainable Large Language Model Serving", "s": "HotCarbon'24 / EIR'24", "f": "The 3rd Workshop on Sustainable Computer Systems; ACM SIGENERGY Energy Informatics Review", "k": "sus", "l": [["PDF", "https://hotcarbon.org/assets/2024/pdf/hotcarbon24-final3.pdf"], ["Slides", "https://hotcarbon.org/assets/2024/pdf/slides-3.pdf"]], "a": ""},
+    {"y": 2023, "t": "Turaco: Complexity-Guided Data Sampling for Training Neural Surrogates of Programs", "s": "OOPSLA'23", "f": "The ACM SIGPLAN Conference on Systems, Programming, Languages, and Applications", "k": "sys", "l": [["arXiv", "https://arxiv.org/abs/2309.11726"]], "a": ""},
+    {"y": 2023, "t": "CAFQA: A Classical Simulation Bootstrap for Variational Quantum Algorithms", "s": "ASPLOS'23", "f": "The 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems. 2023 Innovation Award, Quantum Computing for Drug Discovery Challenge at ICCAD", "k": "sys", "l": [["arXiv", "https://arxiv.org/abs/2202.12924"]], "a": ""},
+    {"y": 2023, "t": "Minimax Designs for Causal Effects in Temporal Experiments with Treatment Habituation", "s": "Biometrika'23", "f": "Biometrika", "k": "fnd", "l": [["Paper", "https://academic.oup.com/biomet/advance-article-abstract/doi/10.1093/biomet/asac024/6581070"], ["arXiv", "https://arxiv.org/abs/1908.03531"]], "a": ""},
+    {"y": 2022, "t": "NURD: Negative-Unlabeled Learning for Online Datacenter Straggler Prediction", "s": "MLSys'22", "f": "The 5th Conference on Machine Learning and Systems", "k": "sys", "l": [["arXiv", "https://arxiv.org/abs/2203.08339"], ["Slides", "https://y-ding.github.io/slides/MLSys2022-talk.pdf"]], "a": ""},
+    {"y": 2021, "t": "Programming with Neural Surrogates of Programs", "s": "Onward!'21", "f": "The ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software", "k": "sys", "l": [["arXiv", "https://arxiv.org/abs/2112.06148"], ["Video", "https://www.youtube.com/watch?v=rM8SwKOBSeM"], ["Code", "https://github.com/psg-mit/programming-with-neural-surrogates-of-programs"]], "a": ""},
+    {"y": 2021, "t": "Generalizable and Interpretable Learning for Configuration Extrapolation", "s": "ESEC/FSE'21", "f": "The 29th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering", "k": "sys", "l": [["PDF", "https://y-ding.github.io/paper/FSE2021.pdf"], ["Video", "https://www.youtube.com/watch?v=LzPncM_S4ak"]], "a": ""},
+    {"y": 2021, "t": "Neighborhood Street Activity and Greenspace Usage Uniquely Contribute to Predicting Crime", "s": "npj Urban Sustainability", "f": "Nature Research Journal", "k": "fnd", "l": [["Paper", "https://www.nature.com/articles/s42949-020-00005-7"], ["Media", "https://socialsciences.uchicago.edu/news/study-finds-street-activity-and-greenspace-usage-are-negatively-associated-crime"]], "a": ""},
+    {"y": 2020, "t": "A Polynomial-time Algorithm for Learning Nonparametric Causal Graphs", "s": "NeurIPS'20", "f": "The 34th Conference on Neural Information Processing Systems", "k": "fnd", "l": [["Paper", "https://proceedings.neurips.cc/paper/2020/hash/85c9f9efab89cee90a95cb98f15feacd-Abstract.html"], ["arXiv", "https://arxiv.org/abs/2006.11970"], ["Poster", "https://y-ding.github.io/poster/NeurIPS2020_poster.pdf"], ["Code", "https://github.com/MingGao97/NPVAR"]], "a": ""},
+    {"y": 2020, "t": "Dynamical Systems Theory for Causal Inference with Application to Synthetic Control Methods", "s": "AISTATS'20", "f": "The 23rd International Conference on Artificial Intelligence and Statistics", "k": "fnd", "l": [["Paper", "http://proceedings.mlr.press/v108/ding20a.html"], ["Video", "https://slideslive.com/38930121/dynamical-systems-theory-for-causal-inference-with-application-to-synthetic-control-methods"]], "a": ""},
+    {"y": 2019, "t": "Generative and Multi-phase Learning for Computer Systems Optimization", "s": "ISCA'19", "f": "The 46th International Symposium on Computer Architecture", "k": "sys", "l": [["PDF", "https://y-ding.github.io/paper/ISCA2019.pdf"], ["Slides", "https://y-ding.github.io/slides/ISCA2019-talk.pdf"], ["Lightning talk", "https://www.youtube.com/watch?v=e51g5jgnj-w"], ["Poster", "https://y-ding.github.io/posters/ISCA2019_poster.pdf"]], "a": ""},
+    {"y": 2017, "t": "Multiresolution Kernel Approximation for Gaussian Process Regression", "s": "NeurIPS'17 (Spotlight)", "f": "The 31st Conference on Neural Information Processing Systems", "k": "fnd", "l": [["Paper", "http://papers.nips.cc/paper/6964-multiresolution-kernel-approximation-for-gaussian-process-regression"], ["arXiv", "https://arxiv.org/abs/1708.02183"], ["Spotlight video", "https://www.youtube.com/watch?v=sV_NOVrKotA"], ["Poster", "https://y-ding.github.io/poster/NIPS17_poster.pdf"]], "a": ""},
+    {"y": 2017, "t": "Large Scale Kernel Methods for Online AUC Maximization", "s": "ICDM'17 (Long Oral)", "f": "The IEEE International Conference on Data Mining", "k": "fnd", "l": [["PDF", "https://y-ding.github.io/paper/ICDM2017.pdf"]], "a": ""},
+    {"y": 2015, "t": "An Adaptive Gradient Method for Online AUC Maximization", "s": "AAAI'15 (Oral)", "f": "The 29th AAAI Conference on Artificial Intelligence", "k": "fnd", "l": [["PDF", "https://y-ding.github.io/paper/AAAI2015.pdf"]], "a": ""},
+    {"y": 2014, "t": "Learning Relative Similarity by Stochastic Dual Coordinate Ascent", "s": "AAAI'14", "f": "The 28th AAAI Conference on Artificial Intelligence", "k": "fnd", "l": [["PDF", "https://y-ding.github.io/paper/AAAI2014.pdf"]], "a": ""}
+  ];
+  let topic = "all";
+  const filt = $("filters");
+  filt.innerHTML = `<button type="button" data-k="all" aria-pressed="true">All (${PUBS.length})</button>` +
+    Object.entries(TOPICS).map(([k,[n]]) => `<button type="button" data-k="${k}" aria-pressed="false">${n} (${PUBS.filter(p=>p.k===k).length})</button>`).join("");
+  filt.addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; topic=b.dataset.k; filt.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderPubs(); });
+  function renderPubs(){
+    const list = PUBS.filter(p => topic==="all" || p.k===topic);
+    const years = [...new Set(list.map(p=>p.y))];
+    $("publist").innerHTML = years.map(y => `<h3 class="pubyear">${y}</h3><ul class="pubs">` +
+      list.filter(p=>p.y===y).map(p => `<li><div class="t"><a href="${p.l[0][1]}">${p.t}</a></div>${p.a?`<div class="a">${p.a}</div>`:""}<div class="v"><strong>${p.s}</strong>: ${p.f}</div><div class="m"><span class="tag"><span class="sw" style="background:${TOPICS[p.k][1]}"></span>${TOPICS[p.k][0]}</span>${p.l.map(([n,u])=>`<a href="${u}">${n}</a>`).join("")}</div></li>`).join("") + `</ul>`).join("");
+  }
+  renderPubs();
+})();
+</script>
 </body>
 </html>
