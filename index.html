@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yi Ding — Planetary-aware computing, Purdue ECE</title>
-<meta name="description" content="Yi Ding is an Assistant Professor at Purdue ECE who leads the STYLE Lab. The lab builds metrics and systems that account for computing's energy use, carbon emissions, water consumption and biodiversity loss.">
+<meta name="description" content="Yi Ding is an Assistant Professor at Purdue ECE who leads the STYLE Lab. The lab builds metrics and systems that account for computing's energy use, carbon emissions, water consumption, and biodiversity loss.">
 <meta name="theme-color" content="#FFFFFF">
 <style>
 :root{
@@ -76,6 +76,8 @@ legend{font-weight:600;margin-bottom:.5rem;padding:0;font-size:.86rem}
 .mix ul{list-style:none;padding:0;margin:.55rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.15rem .8rem;font-size:.8rem;color:var(--ink-2)}
 .mix li{display:flex;gap:.4rem;align-items:center}
 .sw{width:.65rem;height:.65rem;border-radius:2px;flex:none}
+.ic{width:1.45em;height:1.45em;flex:none;vertical-align:-.3em;margin:-.15em 0}
+.dim h3 .ic + .ic{margin-left:-.4rem}
 
 /* meters */
 .meters{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
@@ -101,7 +103,7 @@ legend{font-weight:600;margin-bottom:.5rem;padding:0;font-size:.86rem}
 .row.sel .name{font-weight:700}
 .row .best{font-size:.72rem;color:var(--bio);margin-left:.3rem}
 
-details.method{margin:1.6rem 0 0;border-top:1px solid var(--rule);padding-top:1rem;font-size:.95rem}
+details.method{margin:.4rem 0 0;padding:0 0 1.1rem;border-bottom:1px solid var(--rule);font-size:.95rem}
 details.method summary{cursor:pointer;font-family:var(--sans);font-size:.9rem;font-weight:600}
 .method ol{padding-left:1.2rem;max-width:var(--measure)}
 .method li{margin:.45rem 0}
@@ -121,6 +123,7 @@ section.block{padding:clamp(2.2rem,4vw,3.2rem) 0 0}
 #about .prose{max-width:none}
 #about .shead{align-items:stretch}
 #about .side{margin-top:calc(-1.5rem - .8rem)}
+section#about{padding-top:calc(clamp(2.2rem,4vw,3.2rem) + 2.3rem)}
 #about .side h2{line-height:1.5rem;position:static}
 .side{display:flex;flex-direction:column}
 .side .portrait{margin-top:.8rem;width:100%;max-width:200px;flex:1 1 0;min-height:0;aspect-ratio:auto}
@@ -186,6 +189,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   .shead{grid-template-columns:1fr}
   .shead > h2{position:static}
   #about .side{margin-top:0}
+  section#about{padding-top:clamp(2.2rem,4vw,3.2rem)}
   .side .portrait{flex:none;aspect-ratio:4/5;width:160px}
   .dims{grid-template-columns:1fr}
   .dim,.dim + .dim{border-right:0;padding-left:0}
@@ -201,6 +205,17 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<!-- Icons: Material Design Icons (Pictogrammers), Apache-2.0 -->
+<symbol id="i-energy" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2v11h3v9l7-12h-4l4-8z"/></symbol>
+<symbol id="i-carbon" viewBox="0 0 24 24"><path fill="currentColor" d="M5 7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h3v-2H5V9h3V7zm6 0a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm0 2h2v6h-2zm5 1.5V12h3v1.5h-1.5A1.5 1.5 0 0 0 16 15v3h4.5v-1.5h-3V15H19a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5z"/></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20a6 6 0 0 1-6-6c0-4 6-10.75 6-10.75S18 10 18 14a6 6 0 0 1-6 6"/></symbol>
+<symbol id="i-bio" viewBox="0 0 24 24"><path fill="currentColor" d="m23 11.5l-3.05-1.13c-.26-1.15-.91-1.81-.91-1.81a4.19 4.19 0 0 0-5.93 0l-1.48 1.48L5 3c-1 4 0 8 2.45 11.22L2 19.5s8.89 2 14.07-2.05c2.76-2.16 3.38-3.42 3.77-4.75zm-5.29.22c-.39.39-1.03.39-1.42 0a.996.996 0 0 1 0-1.41c.39-.39 1.03-.39 1.42 0s.39 1.02 0 1.41"/></symbol>
+<symbol id="i-gw" viewBox="0 0 24 24"><g transform="translate(0 1.6) scale(0.86)"><path fill="currentColor" d="M17.9 17.39c-.26-.8-1.01-1.39-1.9-1.39h-1v-3a1 1 0 0 0-1-1H8v-2h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.41a7.984 7.984 0 0 1 2.9 12.8M11 19.93c-3.95-.49-7-3.85-7-7.93c0-.62.08-1.22.21-1.79L9 15v1a2 2 0 0 0 2 2m1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></g><g transform="translate(10.3 3.2) scale(0.78)"><path d="M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0m-3-9a1 1 0 0 1 1 1v3h-2V5a1 1 0 0 1 1-1" fill="none" style="stroke:var(--paper)" stroke-width="3.4" stroke-linejoin="round"/><path d="M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0m-3-9a1 1 0 0 1 1 1v3h-2V5a1 1 0 0 1 1-1" fill="currentColor"/></g></symbol>
+<symbol id="i-wc" viewBox="0 0 24 24"><path fill="currentColor" d="M22 17v2h-8v-2zm-4.38-5C16.31 8.1 12 3.25 12 3.25S6 10 6 14c0 3.31 2.69 6 6 6h.34c-.22-.64-.34-1.3-.34-2c0-3.18 2.5-5.78 5.62-6"/></symbol>
+<symbol id="i-ta" viewBox="0 0 24 24"><path fill="currentColor" d="M9 12c.53.14.85.69.71 1.22l-1.3 4.83c-.14.54-.69.85-1.22.71a.967.967 0 0 1-.69-1.22l1.28-4.83c.14-.54.69-.85 1.22-.71m4 0c.53.14.85.69.71 1.22l-2.07 7.73c-.14.55-.69.85-1.23.71c-.53-.16-.85-.69-.71-1.23l2.08-7.72c.14-.54.69-.85 1.22-.71m4 0c.53.14.85.69.71 1.22l-1.3 4.83c-.14.54-.69.85-1.22.71a.967.967 0 0 1-.69-1.22l1.28-4.83c.14-.54.69-.85 1.22-.71m0-2V9a5 5 0 0 0-5-5C9.5 4 7.45 5.82 7.06 8.19C6.73 8.07 6.37 8 6 8a3 3 0 0 0-3 3c0 1.11.6 2.08 1.5 2.6v-.01c.5.28.64.91.37 1.37c-.28.47-.87.64-1.37.36v.01A4.98 4.98 0 0 1 1 11a5 5 0 0 1 5-5c1-2.35 3.3-4 6-4c3.43 0 6.24 2.66 6.5 6.03L19 8a4 4 0 0 1 4 4c0 1.5-.8 2.77-2 3.46c-.5.27-1.09.11-1.37-.37c-.27-.48-.13-1.09.37-1.37v.01c.6-.34 1-.99 1-1.73a2 2 0 0 0-2-2z"/></symbol>
+<symbol id="i-pof" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2l2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm17.31 0l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15M14 15a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1m8 0a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1m-12 4a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1m-7 0a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1m9-10a3 3 0 0 1 3 3h2a5 5 0 0 0-5-5a5 5 0 0 0-5 5h2a3 3 0 0 1 3-3"/></symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top">
@@ -223,13 +238,13 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     <h1 id="live-title" class="lede" aria-live="off">
       Since you arrived, reading this page has drawn
       <span class="n e" id="s-e">0 mWh</span> of electricity, emitted
-      <span class="n c" id="s-c">0 mg</span> of CO₂e, used
-      <span class="n w" id="s-w">0 mL</span> of water and caused
+      <span class="n c" id="s-c">0 mg</span> of CO₂e, consumed
+      <span class="n w" id="s-w">0 mL</span> of water, and caused
       <span class="n b" id="s-b">0</span> species·yr of potential species loss on the
       <span class="g" id="s-g">California</span> grid.
     </h1>
     <p class="status" id="status"><span class="pulse" aria-hidden="true"></span><span id="status-text">Counting while this tab is visible.</span></p>
-    <p class="whoami">I'm <strong>Yi Ding</strong>, an Assistant Professor in the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="#lab"><strong>STYLE Lab</strong></a> (<strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning). I study <a href="#research"><strong>planetary-aware computing</strong></a>: metrics and systems that account for the energy, carbon, water and biodiversity footprint of computing. The numbers above are one small example of that work.</p>
+    <p class="whoami">I'm <strong>Yi Ding</strong>, an Assistant Professor in the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="#lab"><strong>STYLE Lab</strong></a> (<strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning). I study <a href="#research"><strong>planetary-aware computing</strong></a>: metrics and systems that account for the energy, carbon, water, and biodiversity footprint of computing. The numbers above are one small example of that work.</p>
   </div>
 
   <aside class="panel" aria-label="Footprint settings">
@@ -255,10 +270,10 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
 </section>
 
 <div class="meters" role="group" aria-label="Running totals for your visit">
-  <div class="meter"><h3><span class="sw" style="background:var(--energy)"></span>Electricity</h3><div class="v" id="m-e">—</div><div class="u" id="m-e-u">network, data centres and your screen</div></div>
-  <div class="meter"><h3><span class="sw" style="background:var(--carbon)"></span>Carbon</h3><div class="v" id="m-c">—</div><div class="u">CO₂-equivalent from generation</div></div>
-  <div class="meter"><h3><span class="sw" style="background:var(--water)"></span>Water</h3><div class="v" id="m-w">—</div><div class="u">consumed by generation and cooling</div></div>
-  <div class="meter"><h3><span class="sw" style="background:var(--bio)"></span>Biodiversity</h3><div class="v" id="m-b">—</div><div class="u">species·yr of potential species loss</div></div>
+  <div class="meter"><h3><svg class="ic" style="color:var(--energy)" aria-hidden="true"><use href="#i-energy"/></svg>Electricity</h3><div class="v" id="m-e">—</div><div class="u" id="m-e-u">network, data centres, and your screen</div></div>
+  <div class="meter"><h3><svg class="ic" style="color:var(--carbon)" aria-hidden="true"><use href="#i-carbon"/></svg>Carbon</h3><div class="v" id="m-c">—</div><div class="u">CO₂-equivalent from generation</div></div>
+  <div class="meter"><h3><svg class="ic" style="color:var(--water)" aria-hidden="true"><use href="#i-water"/></svg>Water</h3><div class="v" id="m-w">—</div><div class="u">consumed by generation and cooling</div></div>
+  <div class="meter"><h3><svg class="ic" style="color:var(--bio)" aria-hidden="true"><use href="#i-bio"/></svg>Biodiversity</h3><div class="v" id="m-b">—</div><div class="u">species·yr of potential species loss</div></div>
 </div>
 
 <div class="compare">
@@ -280,14 +295,14 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   <summary>How this is estimated</summary>
   <ol>
     <li><strong>Electricity.</strong> Data this page has transferred, measured in your browser, × 0.114 kWh/GB for networks and data centres (Sustainable Web Design Model v4). Add the time this tab has been visible × your device's power: 20 W for a laptop or desktop, 1.5 W for a phone or tablet. The method is attributional, so the device figure covers the whole device, including its screen.</li>
-    <li><strong>Grid intensities.</strong> Each kWh is multiplied by the selected grid's per-kWh carbon, water, acidification and ozone-formation intensities. These come from Table 1 of BIRDS (EMNLP 2026 Findings).</li>
+    <li><strong>Grid intensities.</strong> Each kWh is multiplied by the selected grid's per-kWh carbon, water, acidification, and ozone-formation intensities. These come from Table 1 of BIRDS (EMNLP 2026 Findings).</li>
     <li><strong>Biodiversity.</strong> The four pathways are converted to species·yr with ReCiPe 2016 endpoint factors at a 100-year horizon, then summed.</li>
   </ol>
   <table>
     <thead><tr><th>Per kWh</th><th>kg CO₂e</th><th>m³ water</th><th>kg SO₂e</th><th>kg NOₓe</th><th>species·yr</th></tr></thead>
     <tbody id="ttable"></tbody>
   </table>
-  <p class="note">Endpoint factors: climate change 2.80×10⁻⁹ per kg CO₂e; water use 1.35×10⁻⁸ per m³; acidification 2.12×10⁻⁷ per kg SO₂e; ozone formation 1.29×10⁻⁷ per kg NOₓe. Only operational impact is counted. Manufacturing, transport and recycling are left out; for LLM serving, BIRDS puts those at about 4% of the total. Grid water includes data-centre cooling, so it slightly overstates water use for your own device. Data transfer that your browser served from cache counts as zero. This page loads no fonts, trackers or third-party scripts. Sources: <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Sustainable Web Design Model</a>, <a href="https://github.com/TianyaoShi/BIRDS">BIRDS</a>, <a href="https://doi.org/10.1007/s11367-016-1246-y">ReCiPe 2016</a>.</p>
+  <p class="note">Endpoint factors: climate change 2.80×10⁻⁹ per kg CO₂e; water use 1.35×10⁻⁸ per m³; acidification 2.12×10⁻⁷ per kg SO₂e; ozone formation 1.29×10⁻⁷ per kg NOₓe. Only operational impact is counted. Manufacturing, transport, and recycling are left out; for LLM serving, BIRDS puts those at about 4% of the total. Grid water includes data-centre cooling, so it slightly overstates water use for your own device. Data transfer that your browser served from cache counts as zero. This page loads no fonts, trackers or third-party scripts. Sources: <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Sustainable Web Design Model</a>, <a href="https://github.com/TianyaoShi/BIRDS">BIRDS</a>, <a href="https://doi.org/10.1007/s11367-016-1246-y">ReCiPe 2016</a>.</p>
 </details>
 
 <!-- ============ ABOUT ============ -->
@@ -298,9 +313,9 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     </div>
     <div class="about">
       <div class="prose">
-        <p>I joined <a href="https://engineering.purdue.edu/ECE">Purdue ECE</a> in August 2023. I'm also affiliated with the <a href="https://research.purdue.edu/isf/index.php">Institute for a Sustainable Future</a>, the <a href="https://engineering.purdue.edu/ISC/">Intelligent Software &amp; Systems Center</a> and the <a href="https://www.purdue.edu/computes/institute-for-physical-artificial-intelligence/">Institute for Physical Artificial Intelligence</a>. I lead the <a href="https://greensoftware.foundation/standards/swi/">Software Water Intensity (SWI)</a> project at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation), a global effort to standardize how software's water footprint is measured.</p>
+        <p>I joined <a href="https://engineering.purdue.edu/ECE">Purdue ECE</a> in August 2023. I'm also affiliated with the <a href="https://research.purdue.edu/isf/index.php">Institute for a Sustainable Future</a>, the <a href="https://engineering.purdue.edu/ISC/">Intelligent Software &amp; Systems Center</a>, and the <a href="https://www.purdue.edu/computes/institute-for-physical-artificial-intelligence/">Institute for Physical Artificial Intelligence</a>. I lead the <a href="https://greensoftware.foundation/standards/swi/">Software Water Intensity (SWI)</a> project at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation), a global effort to standardize how software's water footprint is measured.</p>
         <p>Before Purdue, I was an NSF Computing Innovation Fellow and postdoctoral associate at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>, mentored by <a href="https://people.csail.mit.edu/mcarbin/">Michael Carbin</a>. I also held a visiting position at <a href="https://www.metacareers.com/life/facebook-infrastructure-inside-data-center-strategy-and-development/">Meta Infra Data Center</a>, where I worked on server maintenance efficiency in hyperscale data centres. I received my Ph.D. in Computer Science from the <a href="http://www.cs.uchicago.edu">University of Chicago</a>, advised by <a href="http://people.cs.uchicago.edu/~hankhoffmann/">Henry Hoffmann</a>.</p>
-        <p>My work sits where AI and machine learning, computer systems and human-centred computing meet. It applies to sustainability and to mental health.</p>
+        <p>My work sits where AI and machine learning, computer systems, and human-centred computing meet. It applies to sustainability and to mental health.</p>
         <div class="facts">
           Office: BHEE 336, 465 Northwestern Ave, West Lafayette, IN 47907<br>
           Email: yiding at purdue dot edu
@@ -313,11 +328,11 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
 <!-- ============ RESEARCH ============ -->
 <section class="block" id="research" aria-labelledby="res-h">
   <div class="shead">
-    <h2 id="res-h">Research<small>Computing systems that account for their physical infrastructure, natural resources and the people they serve.</small></h2>
+    <h2 id="res-h">Research<small>Computing systems that account for their physical infrastructure, natural resources, and the people they serve.</small></h2>
     <div class="dims">
       <div class="dim">
-        <h3><span class="sw" style="background:var(--carbon)"></span>Energy and carbon</h3>
-        <p>Measuring, forecasting and reducing emissions from data centres and LLM serving.</p>
+        <h3><svg class="ic" style="color:var(--energy)" aria-hidden="true"><use href="#i-energy"/></svg><svg class="ic" style="color:var(--carbon)" aria-hidden="true"><use href="#i-carbon"/></svg>Energy and carbon</h3>
+        <p>Measuring, forecasting, and reducing emissions from data centres and LLM serving.</p>
         <ul>
           <li><a href="https://arxiv.org/abs/2505.23970">Carbon-aware prompt caching</a> <em>SIGMETRICS 2026</em></li>
           <li><a href="https://arxiv.org/abs/2412.20322">Disaggregated speculative decoding</a> <em>IEEE CAL 2025</em></li>
@@ -326,7 +341,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
         </ul>
       </div>
       <div class="dim">
-        <h3><span class="sw" style="background:var(--water)"></span>Water</h3>
+        <h3><svg class="ic" style="color:var(--water)" aria-hidden="true"><use href="#i-water"/></svg>Water</h3>
         <p>Measuring software's water footprint, including a shared industry standard.</p>
         <ul>
           <li><a href="https://greensoftware.foundation/standards/swi/">Software Water Intensity</a>, <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation) <em>project lead</em></li>
@@ -335,7 +350,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
         </ul>
       </div>
       <div class="dim">
-        <h3><span class="sw" style="background:var(--bio)"></span>Biodiversity</h3>
+        <h3><svg class="ic" style="color:var(--bio)" aria-hidden="true"><use href="#i-bio"/></svg>Biodiversity</h3>
         <p>Tracing computing's impact on ecosystems from chip fabrication to end of life.</p>
         <ul>
           <li><a href="https://aclanthology.org/2026.findings-emnlp.1207/">BIRDS</a>: biodiversity impact of LLM serving <em>EMNLP 2026 Findings</em></li>
@@ -344,7 +359,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
         </ul>
       </div>
       <div class="dim">
-        <h3><span class="sw" style="background:var(--ink-2)"></span>Systems, learning and well-being</h3>
+        <h3><span class="sw" style="background:var(--ink-2)"></span>Systems, learning, and well-being</h3>
         <p>Machine learning for reliable systems, and smartphone sensing for student mental health.</p>
         <ul>
           <li><a href="https://arxiv.org/abs/2212.05155">Upgrade duration prediction</a> (with Meta) <em>MLSys 2026, oral</em></li>
@@ -438,10 +453,10 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   const PHI = {c:2.80e-9, w:1.35e-8, ta:2.12e-7, pof:1.29e-7};   // ReCiPe 2016, 100-yr
   const KWH_PER_GB = 0.114;
   const PATH = [
-    {k:"c",   label:"Climate change", color:"var(--carbon)"},
-    {k:"w",   label:"Water use",      color:"var(--water)"},
-    {k:"ta",  label:"Acidification",  color:"var(--energy)"},
-    {k:"pof", label:"Ozone formation",color:"var(--bio)"}
+    {k:"c",   label:"Climate change", color:"var(--carbon)", i:"gw"},
+    {k:"w",   label:"Water use",      color:"var(--water)", i:"wc"},
+    {k:"ta",  label:"Acidification",  color:"var(--energy)", i:"ta"},
+    {k:"pof", label:"Ozone formation",color:"var(--bio)", i:"pof"}
   ];
   const bioPerKwh = g => PATH.reduce((s,p)=>s+g[p.k]*PHI[p.k],0);
 
@@ -499,7 +514,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     $("s-g").textContent = g.name;
     $("mixbar").innerHTML = PATH.map(p => `<i style="width:${(g[p.k]*PHI[p.k]/tot*100).toFixed(2)}%;background:${p.color}"></i>`).join("");
     $("mixbar").setAttribute("aria-label", PATH.map(p=>`${p.label} ${Math.round(g[p.k]*PHI[p.k]/tot*100)}%`).join(", "));
-    $("mixlegend").innerHTML = PATH.map(p => `<li><span class="sw" style="background:${p.color}"></span>${p.label} ${Math.round(g[p.k]*PHI[p.k]/tot*100)}%</li>`).join("");
+    $("mixlegend").innerHTML = PATH.map(p => `<li><svg class="ic" style="color:${p.color}" aria-hidden="true"><use href="#i-${p.i}"/></svg>${p.label} ${Math.round(g[p.k]*PHI[p.k]/tot*100)}%</li>`).join("");
   }
 
   const fmtBy = {c:fmtC, w:fmtW, b:sci};
@@ -610,7 +625,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   const TOPICS = {sus:["Sustainability","var(--bio)"], sys:["Systems and ML","var(--carbon)"], hlth:["Health","var(--water)"], fnd:["Foundations","var(--ink-2)"]};
   const PUBS = [
     {"y": 2026, "t": "BIRDS: Characterizing and Understanding Biodiversity Impact of Large Language Model Serving", "s": "EMNLP'26", "f": "Findings of The 2026 Conference on Empirical Methods in Natural Language Processing", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2605.27480"]], "a": "Tianyao Shi, Yi Ding"},
-    {"y": 2026, "t": "Cost-aware Duration Prediction for Software Upgrades in Datacenters", "s": "MLSys'26 (Oral)", "f": "The 9th Annual Conference on Machine Learning and Systems", "k": "sys", "l": [["OpenReview", "https://openreview.net/forum?id=l72e5oROLT"], ["PDF", "https://mlsys.org/virtual/2026/oral/3765"]], "a": ""},
+    {"y": 2026, "t": "Cost-aware Duration Prediction for Software Upgrades in Datacenters", "s": "MLSys'26", "f": "The 9th Annual Conference on Machine Learning and Systems", "k": "sys", "l": [["OpenReview", "https://openreview.net/forum?id=l72e5oROLT"], ["PDF", "https://mlsys.org/virtual/2026/oral/3765"]], "a": ""},
     {"y": 2026, "t": "Cache Your Prompt When It's Green — Carbon-Aware Caching for Large Language Model Serving", "s": "SIGMETRICS'26", "f": "ACM on Measurement and Analysis of Computer Systems (POMACS)", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2505.23970"], ["PDF", "https://dl.acm.org/doi/10.1145/3788087"]], "a": ""},
     {"y": 2026, "t": "ViTSP: A Vision Language Models Guided Framework for Large-Scale Traveling Salesman Problems", "s": "ICLR'26", "f": "The 14th International Conference on Learning Representations", "k": "sys", "l": [["arXiv", "https://arxiv.org/abs/2509.23465"], ["PDF", "https://openreview.net/forum?id=2LoaiaGKuV"]], "a": ""},
     {"y": 2026, "t": "Benchmarking Energy and Carbon Tracking Tools for Neural Network Workloads: A Survey of ANN, DNN, and CNN Models", "s": "IEEE Access'26", "f": "IEEE Access", "k": "sus", "l": [["Paper", "https://ieeexplore.ieee.org/document/11804310"]], "a": ""},
