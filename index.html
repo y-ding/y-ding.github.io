@@ -40,20 +40,33 @@ nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.3rem;flex-wrap:wrap
 nav a{text-decoration:none;color:var(--ink-2)} nav a:hover{color:var(--ink);text-decoration:underline}
 
 /* hero / live sentence */
-.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:clamp(1.5rem,4vw,4rem);padding:clamp(1.8rem,4vw,3rem) 0 2rem;align-items:start}
 .lede{font-size:1.3rem;line-height:1.5;margin:0;font-weight:400;max-width:none}
 .lede .n{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;padding:0 .08em;border-bottom:2px solid currentColor;font-weight:600}
 .lede .e{color:var(--energy)} .lede .c{color:var(--carbon)} .lede .w{color:var(--water)} .lede .b{color:var(--bio)}
 .lede .g{font-style:italic}
-.status{font-family:var(--sans);font-size:.85rem;color:var(--ink-2);margin:1.2rem 0 0;display:flex;align-items:center;gap:.5rem}
+.lede .status{display:inline-flex;vertical-align:middle;margin-left:.45rem}
+.lede .nw{white-space:nowrap}
+.lede .ic{width:1.05em;height:1.05em;margin:0 .12em 0 .05em;vertical-align:-.16em}
 .pulse{width:.55rem;height:.55rem;border-radius:50%;background:var(--bio);flex:none}
 .live .pulse{animation:p 2s ease-in-out infinite}
 @keyframes p{50%{opacity:.25}}
 @media (prefers-reduced-motion: reduce){.live .pulse{animation:none}}
-.whoami{margin-top:1.4rem;max-width:none;font-size:1rem;color:var(--ink-2)}
-.whoami strong{color:var(--ink);font-weight:600}
+#about .prose strong{color:var(--ink);font-weight:600}
 
 /* controls */
+.hero{padding:clamp(1.6rem,3.5vw,2.6rem) 0 1.1rem;border-bottom:1px solid var(--rule)}
+.assume{display:grid;grid-template-columns:minmax(0,1.1fr) 168px minmax(0,1fr) minmax(0,1.35fr);gap:clamp(1rem,2.5vw,2.2rem);align-items:start;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.9rem}
+.assume fieldset{margin:0}
+.assume p.hint{margin:0;color:var(--ink-2);font-size:.84rem;line-height:1.45}
+.assume p.weight{margin:.7rem 0 1.1rem}
+.assume .lbl{font-weight:600;font-size:.86rem;margin:0 0 .5rem}
+.a-cmp .cmpctl{margin-bottom:.5rem}
+.a-cmp .cmpctl button{padding:.2rem .7rem}
+.a-cmp .row{grid-template-columns:8.6rem minmax(0,1fr) 4.4rem;gap:.6rem;padding:.22rem 0}
+.a-cmp p.hint{margin-top:.5rem}
+.globe{margin:0;text-align:center}
+.globe canvas{width:168px;height:168px;display:block;touch-action:none;cursor:grab}
+.globe figcaption{font-size:.76rem;color:var(--ink-2);margin-top:.15rem}
 .panel{font-family:var(--sans);font-size:.9rem;border-left:1px solid var(--rule);padding-left:clamp(1rem,3vw,2rem)}
 .panel h2{font:600 1rem/1.3 var(--serif);margin:0 0 .3rem}
 .panel p.hint{margin:0 0 .9rem;color:var(--ink-2);font-size:.84rem;line-height:1.45}
@@ -71,7 +84,7 @@ legend{font-weight:600;margin-bottom:.5rem;padding:0;font-size:.86rem}
 
 /* pathway bar */
 .mix{margin-top:.2rem}
-.panel p.weight{margin:1.1rem 0 0;padding-top:.8rem;border-top:1px solid var(--rule)}
+
 .mix .bar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--paper-2)}
 .mix .bar i{display:block;height:100%;transition:width .5s ease}
 .mix ul{list-style:none;padding:0;margin:.55rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.15rem .8rem;font-size:.8rem;color:var(--ink-2)}
@@ -80,19 +93,8 @@ legend{font-weight:600;margin-bottom:.5rem;padding:0;font-size:.86rem}
 .ic{width:1.45em;height:1.45em;flex:none;vertical-align:-.3em;margin:-.15em 0}
 .dim h3 .ic + .ic{margin-left:-.4rem}
 
-/* meters */
-.meters{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
-.meter{padding:1rem 1rem 1.1rem 0;border-right:1px solid var(--rule)}
-.meter + .meter{padding-left:1rem}
-.meter:last-child{border-right:0}
-.meter h3{font:600 .95rem/1.2 var(--sans);margin:0 0 .45rem;display:flex;align-items:center;gap:.45rem}
-.meter .v{font-size:1.2rem;font-variant-numeric:lining-nums tabular-nums;line-height:1.1;letter-spacing:-.01em}
-.meter .u{font-family:var(--sans);font-size:.78rem;color:var(--ink-2);margin-top:.3rem;line-height:1.35}
 
 /* four grids comparison */
-.compare{padding:1.8rem 0 1rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(1.2rem,4vw,3.5rem);align-items:start}
-.compare h2{font-size:1.15rem;margin:0 0 .4rem;font-weight:600}
-.compare p{margin:0;color:var(--ink-2);font-size:.98rem}
 .cmpctl{font-family:var(--sans);font-size:.85rem;display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .9rem}
 .cmpctl button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:99px;padding:.3rem .8rem;cursor:pointer}
 .cmpctl button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -104,8 +106,10 @@ legend{font-weight:600;margin-bottom:.5rem;padding:0;font-size:.86rem}
 .row.sel .name{font-weight:700}
 .row .best{font-size:.72rem;color:var(--bio);margin-left:.3rem}
 
-details.method{margin:.4rem 0 0;padding:0 0 1.1rem;border-bottom:1px solid var(--rule);font-size:.95rem}
-details.method summary{cursor:pointer;font-family:var(--sans);font-size:.9rem;font-weight:600}
+.method{margin:1rem 0 0;padding-top:.2rem;font-size:.95rem}
+.mtoggle{display:block;margin-top:2.05rem;background:none;border:0;padding:0;font:600 .9rem var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.mtoggle::before{content:"\25B8\00a0";display:inline-block;width:1em}
+.mtoggle[aria-expanded="true"]::before{content:"\25BE\00a0"}
 .method ol{padding-left:1.2rem;max-width:var(--measure)}
 .method li{margin:.45rem 0}
 .method table{border-collapse:collapse;font-family:var(--sans);font-size:.8rem;margin:.6rem 0 1rem;font-variant-numeric:tabular-nums}
@@ -175,6 +179,9 @@ details.more summary{cursor:pointer;font-family:var(--sans);font-size:.88rem;fon
 footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1.4rem 0 2.5rem;font-family:var(--sans);font-size:.84rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 @media (max-width:1100px){
+  .assume{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"grid globe" "dev cmp"}
+  .a-grid{grid-area:grid}.globe{grid-area:globe;justify-self:center}.a-dev{grid-area:dev}.a-cmp{grid-area:cmp}
+
   .dims{grid-template-columns:1fr 1fr}
   .dim:nth-child(2){border-right:0}.dim:nth-child(3){padding-left:0}
   .dim:nth-child(-n+2){border-bottom:1px solid var(--rule)}
@@ -182,10 +189,6 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
 @media (max-width:880px){
   .hero{grid-template-columns:1fr}
   .panel{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:1.4rem}
-  .meters{grid-template-columns:1fr 1fr}
-  .meter:nth-child(2){border-right:0}
-  .meter:nth-child(3){padding-left:0}
-  .meter:nth-child(-n+2){border-bottom:1px solid var(--rule)}
   .compare{grid-template-columns:1fr}
   .teach{grid-template-columns:1fr}
   .shead{grid-template-columns:1fr}
@@ -197,6 +200,9 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   .dim,.dim + .dim{border-right:0;padding-left:0}
 }
 @media (max-width:560px){
+  .assume{grid-template-columns:1fr;grid-template-areas:"grid" "globe" "dev" "cmp"}
+  .mtoggle{margin-top:1rem}
+
   body{font-size:16px}
   .lede{font-size:1.15rem}
   .about{grid-template-columns:1fr}
@@ -236,68 +242,54 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
 <main id="main">
 <!-- ============ LIVE FOOTPRINT ============ -->
 <section class="hero" aria-labelledby="live-title">
-  <div>
-    <h1 id="live-title" class="lede" aria-live="off">
+  <h1 id="live-title" class="lede" aria-live="off">
       Since you arrived, reading this page has drawn
-      <span class="n e" id="s-e">0 mWh</span> of electricity, emitted
-      <span class="n c" id="s-c">0 mg</span> of CO₂e, consumed
-      <span class="n w" id="s-w">0 mL</span> of water, and caused
-      <span class="n b" id="s-b">0</span> species·yr of potential species loss on the
-      <span class="g" id="s-g">California</span> grid.
+      <span class="nw"><svg class="ic" style="color:var(--energy)" aria-hidden="true"><use href="#i-energy"/></svg><span class="n e" id="s-e">0 mWh</span></span> of electricity, emitted
+      <span class="nw"><svg class="ic" style="color:var(--carbon)" aria-hidden="true"><use href="#i-carbon"/></svg><span class="n c" id="s-c">0 mg</span></span> of CO₂e, consumed
+      <span class="nw"><svg class="ic" style="color:var(--water)" aria-hidden="true"><use href="#i-water"/></svg><span class="n w" id="s-w">0 mL</span></span> of water, and caused
+      <span class="nw"><svg class="ic" style="color:var(--bio)" aria-hidden="true"><use href="#i-bio"/></svg><span class="n b" id="s-b">0</span></span> species·yr of potential species loss on the
+      <span class="g" id="s-g">California</span> grid.<span class="status" id="status" title="Counting while this tab is visible."><span class="pulse" aria-hidden="true"></span></span>
     </h1>
-    <p class="status" id="status"><span class="pulse" aria-hidden="true"></span><span id="status-text">Counting while this tab is visible.</span></p>
-    <p class="whoami">I'm <strong>Yi Ding</strong>, an Assistant Professor in the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="#lab"><strong>STYLE Lab</strong></a> (<strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning). I study <a href="#research"><strong>planetary-aware computing</strong></a>: metrics and systems that account for the energy, carbon, water, and biodiversity footprint of computing. The numbers above are one small example of that work.</p>
-  </div>
-
-  <aside class="panel" aria-label="Footprint settings">
-    <h2>Change the assumptions</h2>
-    <p class="hint">Your visit's footprint depends on where the electricity comes from and which device you're using.</p>
-    <fieldset>
+  <div class="assume" role="group" aria-label="Footprint settings">
+    <fieldset class="a-grid">
       <legend>Electricity grid</legend>
       <div class="seg" id="grids"></div>
+      <button type="button" class="mtoggle" id="mtoggle" aria-expanded="false" aria-controls="method">How this is estimated</button>
     </fieldset>
-    <fieldset>
+    <figure class="globe">
+      <canvas id="globe" width="168" height="168" role="img" aria-label="Dot globe"></canvas>
+      <figcaption>Drag to turn</figcaption>
+    </figure>
+    <div class="a-dev">
+      <fieldset>
       <legend>Your device</legend>
       <div class="seg two">
         <label><input type="radio" name="dev" value="20"><span>Laptop or desktop<small>20 W</small></span></label>
         <label><input type="radio" name="dev" value="1.5"><span>Phone or tablet<small>1.5 W</small></span></label>
       </div>
     </fieldset>
-    <div class="mix" aria-labelledby="mix-h">
-      <p id="mix-h" style="font-weight:600;font-size:.86rem;margin:0 0 .5rem">Where the biodiversity impact comes from</p>
+      <p class="hint weight">This page has transferred <span id="weight">—</span> to you so far.</p>
+      <div class="mix" aria-labelledby="mix-h">
+      <p id="mix-h" class="lbl">Where the biodiversity impact comes from</p>
       <div class="bar" id="mixbar" role="img" aria-label=""></div>
       <ul id="mixlegend"></ul>
     </div>
-    <p class="hint weight">This page has transferred <span id="weight">—</span> to you so far.</p>
-  </aside>
-</section>
-
-<div class="meters" role="group" aria-label="Running totals for your visit">
-  <div class="meter"><h3><svg class="ic" style="color:var(--energy)" aria-hidden="true"><use href="#i-energy"/></svg>Electricity</h3><div class="v" id="m-e">—</div><div class="u" id="m-e-u">network, data centres, and your screen</div></div>
-  <div class="meter"><h3><svg class="ic" style="color:var(--carbon)" aria-hidden="true"><use href="#i-carbon"/></svg>Carbon</h3><div class="v" id="m-c">—</div><div class="u">CO₂-equivalent from generation</div></div>
-  <div class="meter"><h3><svg class="ic" style="color:var(--water)" aria-hidden="true"><use href="#i-water"/></svg>Water</h3><div class="v" id="m-w">—</div><div class="u">consumed by generation and cooling</div></div>
-  <div class="meter"><h3><svg class="ic" style="color:var(--bio)" aria-hidden="true"><use href="#i-bio"/></svg>Biodiversity</h3><div class="v" id="m-b">—</div><div class="u">species·yr of potential species loss</div></div>
-</div>
-
-<div class="compare">
-  <div>
-    <h2>The same visit on four grids</h2>
-    <p>Lower carbon doesn't mean lower water use or less harm to biodiversity. Choose a measure to see how the grids rank.</p>
-  </div>
-  <div>
-    <div class="cmpctl" role="group" aria-label="Measure to compare" id="cmpctl">
-      <button type="button" data-k="c" aria-pressed="true">Carbon</button>
-      <button type="button" data-k="w" aria-pressed="false">Water</button>
-      <button type="button" data-k="b" aria-pressed="false">Biodiversity</button>
     </div>
-    <div class="rows" id="rows"></div>
+    <div class="a-cmp">
+      <p class="lbl">The same visit on four grids</p>
+      <div class="cmpctl" role="group" aria-label="Measure to compare" id="cmpctl">
+        <button type="button" data-k="c" aria-pressed="true">Carbon</button>
+        <button type="button" data-k="w" aria-pressed="false">Water</button>
+        <button type="button" data-k="b" aria-pressed="false">Biodiversity</button>
+      </div>
+      <div class="rows" id="rows"></div>
+      <p class="hint">Lower carbon doesn't mean lower water use or less harm to biodiversity.</p>
+    </div>
   </div>
-</div>
-
-<details class="method">
-  <summary>How this is estimated</summary>
+  <div class="method" id="method" hidden>
   <ol>
     <li><strong>Electricity.</strong> Data this page has transferred, measured in your browser, × 0.114 kWh/GB for networks and data centres (Sustainable Web Design Model v4). Add the time this tab has been visible × your device's power: 20 W for a laptop or desktop, 1.5 W for a phone or tablet. The method is attributional, so the device figure covers the whole device, including its screen.</li>
+    <li><strong>Live counting.</strong> The figures update while this tab is visible and pause while it is hidden. The green dot after the sentence pulses while counting.</li>
     <li><strong>Grid intensities.</strong> Each kWh is multiplied by the selected grid's per-kWh carbon, water, acidification, and ozone-formation intensities. These come from Table 1 of BIRDS (EMNLP 2026 Findings).</li>
     <li><strong>Biodiversity.</strong> The four pathways are converted to species·yr with ReCiPe 2016 endpoint factors at a 100-year horizon, then summed.</li>
   </ol>
@@ -305,8 +297,12 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     <thead><tr><th>Per kWh</th><th>kg CO₂e</th><th>m³ water</th><th>kg SO₂e</th><th>kg NOₓe</th><th>species·yr</th></tr></thead>
     <tbody id="ttable"></tbody>
   </table>
-  <p class="note">Endpoint factors: climate change 2.80×10⁻⁹ per kg CO₂e; water use 1.35×10⁻⁸ per m³; acidification 2.12×10⁻⁷ per kg SO₂e; ozone formation 1.29×10⁻⁷ per kg NOₓe. Only operational impact is counted. Manufacturing, transport, and recycling are left out; for LLM serving, BIRDS puts those at about 4% of the total. Grid water includes data-centre cooling, so it slightly overstates water use for your own device. Data transfer that your browser served from cache counts as zero. This page loads no fonts, trackers or third-party scripts. Sources: <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Sustainable Web Design Model</a>, <a href="https://github.com/TianyaoShi/BIRDS">BIRDS</a>, <a href="https://doi.org/10.1007/s11367-016-1246-y">ReCiPe 2016</a>.</p>
-</details>
+  <p class="note">Endpoint factors: climate change 2.80×10⁻⁹ per kg CO₂e; water use 1.35×10⁻⁸ per m³; acidification 2.12×10⁻⁷ per kg SO₂e; ozone formation 1.29×10⁻⁷ per kg NOₓe. Only operational impact is counted. Manufacturing, transport, and recycling are left out; for LLM serving, BIRDS puts those at about 4% of the total. Grid water includes data-centre cooling, so it slightly overstates water use for your own device. Data transfer that your browser served from cache counts as zero. The globe is drawn from <a href="https://www.naturalearthdata.com/">Natural Earth</a> land and country outlines (public domain), with a simplified outline for California. This page loads no fonts, trackers or third-party scripts. Sources: <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Sustainable Web Design Model</a>, <a href="https://github.com/TianyaoShi/BIRDS">BIRDS</a>, <a href="https://doi.org/10.1007/s11367-016-1246-y">ReCiPe 2016</a>.</p>
+  </div>
+</section>
+
+
+
 
 <!-- ============ ABOUT ============ -->
 <section class="block" id="about" aria-labelledby="about-h">
@@ -316,7 +312,8 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     </div>
     <div class="about">
       <div class="prose">
-        <p>I joined <a href="https://engineering.purdue.edu/ECE">Purdue ECE</a> in August 2023. I'm also affiliated with the <a href="https://research.purdue.edu/isf/index.php">Institute for a Sustainable Future</a>, the <a href="https://engineering.purdue.edu/ISC/">Intelligent Software &amp; Systems Center</a>, and the <a href="https://www.purdue.edu/computes/institute-for-physical-artificial-intelligence/">Institute for Physical Artificial Intelligence</a>. I lead the <a href="https://greensoftware.foundation/standards/swi/">Software Water Intensity (SWI)</a> project at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation), a global effort to standardize how software's water footprint is measured.</p>
+        <p>I'm <strong>Yi Ding</strong>, an Assistant Professor in the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="#lab"><strong>STYLE Lab</strong></a> (<strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning). I study <a href="#research"><strong>planetary-aware computing</strong></a>: metrics and systems that account for the energy, carbon, water, and biodiversity footprint of computing. The live dashboard at the top of this page is one small example of that work.</p>
+        <p>I lead the <a href="https://greensoftware.foundation/standards/swi/"><strong>Software Water Intensity (SWI)</strong></a> project at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation), a global effort to standardize how software's water footprint is measured.</p>
         <p>Before Purdue, I was an NSF Computing Innovation Fellow and postdoctoral associate at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>, mentored by <a href="https://people.csail.mit.edu/mcarbin/">Michael Carbin</a>. I also held a visiting position at <a href="https://www.metacareers.com/life/facebook-infrastructure-inside-data-center-strategy-and-development/">Meta Infra Data Center</a>, where I worked on server maintenance efficiency in hyperscale data centres. I received my Ph.D. in Computer Science from the <a href="http://www.cs.uchicago.edu">University of Chicago</a>, advised by <a href="http://people.cs.uchicago.edu/~hankhoffmann/">Henry Hoffmann</a>.</p>
         <p>My work sits where AI and machine learning, computer systems, and human-centred computing meet. It applies to sustainability and to mental health.</p>
         <div class="facts">
@@ -507,7 +504,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   const $ = id => document.getElementById(id);
   $("grids").innerHTML = Object.entries(GRIDS).map(([k,g]) =>
     `<label><input type="radio" name="grid" value="${k}"><span>${g.name}<small>${Math.round(g.c*1000)} g CO₂e/kWh</small></span></label>`).join("");
-  document.querySelectorAll('input[name=grid]').forEach(r => { r.checked = r.value===grid; r.addEventListener("change", () => { grid=r.value; store.set("yd-grid",grid); paintStatic(); tick(true); }); });
+  document.querySelectorAll('input[name=grid]').forEach(r => { r.checked = r.value===grid; r.addEventListener("change", () => { grid=r.value; store.set("yd-grid",grid); paintStatic(); tick(true); focusGlobe(grid); }); });
   document.querySelectorAll('input[name=dev]').forEach(r => { r.checked = parseFloat(r.value)===watts; r.addEventListener("change", () => { watts=parseFloat(r.value); store.set("yd-dev",String(watts)); tick(true); }); });
   $("cmpctl").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; cmpKey=b.dataset.k; $("cmpctl").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); tick(true); });
 
@@ -545,10 +542,6 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     $("s-c").textContent = fmtC(t.c);
     $("s-w").textContent = fmtW(t.w);
     $("s-b").textContent = sci(t.b);
-    $("m-e").textContent = fmtE(t.kwh);
-    $("m-c").textContent = fmtC(t.c);
-    $("m-w").textContent = fmtW(t.w);
-    $("m-b").textContent = sci(t.b);
     $("weight").textContent = fmtBytes(bytes);
     paintCompare();
   }
@@ -556,10 +549,151 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   function setStatus(){
     const on = visible();
     document.getElementById("status").classList.toggle("live", on);
-    $("status-text").textContent = on ? "Counting while this tab is visible." : "Paused while this tab is hidden.";
+    document.getElementById("status").title = on ? "Counting while this tab is visible." : "Paused while this tab is hidden.";
   }
   document.addEventListener("visibilitychange", () => { tick(true); last = performance.now(); setStatus(); if (visible()) requestAnimationFrame(loop); });
   paintStatic(); setStatus(); tick(true); requestAnimationFrame(loop);
+
+  $("mtoggle").addEventListener("click", () => {
+    const open = $("mtoggle").getAttribute("aria-expanded") !== "true";
+    $("mtoggle").setAttribute("aria-expanded", open);
+    $("method").hidden = !open;
+  });
+  /* ---------- Globe ---------- */
+  const LAND_B64 = "AAAAAAAAEAAAQP7//x/w/////8H/////f+D/4////wf4/4r///8/kP8P4v////9A/38g//////8A//8D+P////8/AP7/B+D//////wHg//8D4P//////BwCY8T8A+P//////BwCAoOsB4P///////wMAAACAAYD///////8/AAAAAGwAAP////7///8AAAAAgAMAALr/v////x8AAAAAAA4AAABg/+P///8BAAAAAAAEAAAAAPgP////AwAAAAAAAAEAAAAA8AX+//8DAAAAAAAAMAAAAAAAOACAGTgAAAAAAAAAgAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgwQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAwAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgBwAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAgA8AAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAADwBwAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAQAAAAwAAAAAAAAAAAMAfAAAAAAAAAAAAAAAAAAAAAAAAgAAABgAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAADAAAAcAAAAAAAAAAACA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAA/h8AAAAAAAAAAAAAAAAAAAAAAAAAKAAAcAAAAAAAAAAAAADg/wMAAAAAAAAAAAAAAAAAAAAAAADAPwAABAAAAAAAAAAAAADw/wEAAAAAAAAAAAAAAAAAAAAAAACAfwAABAAAAAAAAAAAAADA/wcAAAAAAAAAAAAAAAAAAAAAAAAA/A8AAAAAAAAAAAAAAAAA4P8OAAAAAAAAAAEAAAAAAAAAAAAHAPkfAAAAAAAAAAAAAAAAAID/fwAAAAAAAAD8AQAAAAAAAAAA+APY/wEAAAAAAAAAAAAAAAAA4P8fAAAAAAAAAP8BAAAAAAAAAAD4B/z/AwAAAAAAAAAAAAAAAADg/38AAAAAAAAA/A8AAAAAAAAAAOD///8fAAAAAAAAAAAAAAAAAAD+/w8AAAAAAADA/wEAAAAAAAAAAPz///8HAAAAAAAAAAAAAAAAAAD//wcAAAAAAADg/wMAAAAAAAAAAPj///8PAAAAAAAAAAAAAAAAAAD8/z8AAAAAAACA/x8AAAAAAAAAAMD/////AAAAAAAAAAAAAAAAAAAA//8HAAAAAAAA8P8HAAAAAAAAAADw////PwAAAAAAAAAAAAAAAAAAAP//DwAAAAAAAPD/DwAAAAAAAAAA8P////8AAAAAAAAAAAAAAAAAAAD4/38AAAAAAAAA//8ACAAAAAAAAAD+////HwAAAAAAAAAAAAAAAAAAAP7/PwAAAAAAAMD//wEOAAAAAAAAAP////8PAAAAAAAAAAAAAAAAAAAA/v//AQAAAAAAgP//AzwAAAAAAAAA/P///w8AAAAAAAAAAAAAAAAAAADg//9/AAAAAAAA+P8/wAMAAAAAAACA/////wEAAAAAAAAAAAAAAAAAAAD8//8fAAAAAAAA//8P8AAAAAAAAACA////fwAgAAAAAAAAAAAAAAAAAAD8//8/AAAAAAAA//8P4AEAAAAAAAAA/P//fwAgAAAAAAAAAAAAAAAAAAD4////AAAAAAAA/P9/gA8AAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAACA////DwAAAAAA4P//D/gAAAAAAAAAAOD//w8AAAAAAAAAAAAAAAAAAAAA+P///wMAAAAAAPj//wd+AAAAAAAAAADw//8HAAAA+v///////////////wEAAAD8//////8HAADAg///////////PwBw+P///wcAAAAAAAAAAAAAAAD+////DwAAAAAA4P///8ADAAAAAAAAAAD+HzwAAAQAAAAAAAAAAAAAAAAA8P////8AAAAAAAD+//8fMAAAAAAAAAAAgPuBAwAAAAAAAAAAAAAAAAAAAAD+////HwAAAAAAgP///wMMAAAAAAAAAAAAfmAAAAAAAAAAAAAAAAAAAAAAwP////8PAAAAAADA////AQIAAAAAAAAAAAB+EAAAAAAAAAAAAAAAAAAAAADA/////x8AAAAAAID///8BAAAAAAAAAAAAAAggAAAAAAAAAAAAAAAAAAAAAMD/////fwAAAAAAAP///wcAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAP//////AwAAAAAA/P//HwAAAAAAAAAAAAgBAIABCAAAAAAAAAAAAAAAAAAA+P////8/AAAAAADA////AAAAAAAAAAAAZGMAcAwAAAAAAAAAAAAAAAAAAACA//////8HAAAAAAD8//8PAAAAAAAAAAAfAACA/wAEAAAAAAAAAAAAAAAAAAD4//////8AAAAAAID///8DAAAAAAAAAHAAAADhPyAAAAAAAAAAAAAAAAAAAAD//////z8AAAAAAOD///8AAAAAAAAAAAIAAQD8gwAAAAAAAAAAAAAAAAAAAMD//////wMAAAAAAPj//38AAAAAAAAAwAGAAoD/AQAAAAAAAAAAAAAAAAAAAMD//////wAAAAAAAP7//z8AAAAAAAAA8ADCEPk/QAAAAAAAAAAAAAAAAAAAAOD/////BQAAAAAAAP///38AAAAAAAAA+PDnAMgDAAAAAAAAAAAAAAAAAAAAAOD/////AQAAAAAAgP////8AAAAAAAAAOPDnAA4AAAAAAAAAAAAAAAAAAAAAAMD///8fAAAAAAAAgP////8AAAAAAAAAPPgPAAQAAAAAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAAgP////8BAAAAAAAAHvjPQwAAAAAAAAAAAAAAAAAAAAAAAID///8PAAAAAAAAgP////8HAAAAAAAALvgPQAAAAAAAAAAAAAAAAAAAAAAAAID///8HAAAAAAAAAP////8PAAAAAAAAM+APAAAAAAAAAAAAAAAAAAAAAAAAAAD///8HAAAAAAAAgP////8PAAAAAADAHIAHAAAAAAAAAAAAAAAAAAAAAAAAAID///8BAAAAABAA7P////8PAAAAAAAwDsAHAAAAAAAAAAAAAAAAAAAAAAAAAMD//z8AAAAAAP4H//////8HAAAAAACAAcABAAAAAAAAAAAAAAAAAAAAAAAAAPD//wAAAAAAwP////////8DAAAAAgAwACBwAAAAAAAAAAAAAAAAAAAAAAAAQP7/DwAAAAAA/P////////8AAADAAAACAAANAAAAAAAAAAAAAAAAAAAAAAAA7///AAAAAADA/////////x8AAIAEADAAAMAAAAAAAAAAAAAAAAAAAAAAAAAY8f8DAAAAAAD+/////////wAAACwAAEAAgAQAAAAAAAAAAAAAAAAAAAAAAGCA/xwAAAAAAPj////////vBwAA8AAABAdABAAAAAAAAAAAAAAAAAAAAAAAwAAIAAAAAAAA+P///////x8YAADgAQCIHwAkAAAAAAAAAAAAAAAAAAAAAADgAQAAAAAAAAD8////////HwAAAPABAMgfABEAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAP7///////97AAAAfAAA/wcAAAAAAAAAAAAAAAAAAAAAAADgPwAAAAAAAADA////////Pz8AAIAPAOD/AAAAAAAAAAAAAAAAAAAAAAAAAP4DAAAAAAAAAPz////////xHwAA/AAA/gfAAAAAAAAAAAAAAAAAAAAAAMD/AAAAAAAAAADg////////438AAPgHgP0PAAMAAAAAAAAAAAAAAAAAAADw/wAAAAAAAAAA4P///////+H/AQD8D4D/A4ABAAAAAAAAAAAAAAAAAAAA/30A0AsAAAAAAPj//////z/8/wAA/wPwfwYAAAAAAAAAAAAAEAAAAAAA+A8OABwAAAAAAID////////j/x8A+H+A/2MAAAAAAAAAAAAAAAAAAAAAwD9wAAcAAAAAAAD+///////H/38A4P+D/48AAAAAAAAAAAAAIAAAAAAAwD+AgAEAAAAAAAD+///////n//8A/v/B/98AAAAAAAAAAAAAAAAAAAAA4A8AGgAAAAAAAID////////4/z+A///7//8AAAAAAAAAAAAAAAAAAAAg/wAAAAAAAAAAAPj//////+f//wD+/////x8BAAAAAAAAAAAAAAAAACD+AwAAAAAAAAAA4P//////5/9jAP//////fwIAAAAAAAAAAAAAAAAAkP8DAAEAAAAAAADw///////5/4D///////8fAAAAAAAAAAAAAAAAAAD5PwBQAAAAAAAAAP//////5/8D/////////wAAAAAAAAAAAAAAAAAA838AMAAAAAAAAAD8/////+f/8f////////8AAAAAAAAAAAAAAAAAgP5/AAwAAAAAAAAA/v/////9P/////////8/AAAAAAAAAAAAAAAAAPL/x2AAAAAAAAAA4P//////f/7/////////AAAAAAAAAAAAAAAAAPL//38AAAAAAAAA4P//3/////////////8fAAAAAAAAAAAAAAAAwP///w8AAAAAAAAA/v9//Ij///////////8BAgAAAAAAAAAAAAAA////fwAAAAAAAAD4/38wAP///////////wECAAAAAAAAAAAAAID///9/AAAAAAAAAPz/AwDA//////////8f4AAAAAAAAAAAAAAA/////w8AAAAAAADA/w8AAP7/////////PxAbAAAAAAAAAAAAAP////8fAAAAAAAAQP4HAAD//////////w+OHwAAAAAAAAAAAPD/////AQAAAAAAAMM/gKD9/////////38YOAAAAAAAAAAAAPD/////AAAAAAAAwA+Awfj/D////////ycOGAAAAAAAAAAAAP////8/AAAAAAAA/AEgxv9/+P//////HzjAAAAAAAAAAAAA/v////8AAAAAAAD8ASDm/3/8//////+fBGAAAAAAAAAAAMD/////HwAAAAAAwB8Id/j/5////////32AAQAAAAAAAAAA//////8AAAAAAMB/wPHj8NP///////8/AAAAAAAAAAAA4P////8PAAAAAAD8h8YfgI//////////gQMAAAAAAAAA4P////8fAAAAAADOn/kP8OP/////////wQEAAAAAAAAA/P////8bAAAAAAD853/Ez/////////8PAQAAAAAAAAD8/////38AAAAAAP/7P/vD/////////wEAAAAAAAAAwP////9/AAAAAAD8///mH/////////8DAAAAAAAAAOD/////HRgAAACA//////////////8/AQAAAAAAAAD/////fzwAAADA//////////////8/AAAAAAAAAPD/////AwMAAADA//////////////8NAAAAAAAA8P//////AgAAAMT/////////////fwEAAAAAAAD///+//x8AAADg/f////////////8BAgAAAACA////z/8PAAAAef////////////8XIAAAAACA/v//n/8fAAAAM/z///////////8HGAAAAADA////+/8AAACwwej//////////wFwAAAQAOD////wPwAAAGDA8P////////8fAA8AAAIA////gX8AAADAQOP/////////PwAPAAAKwP//D/APAAAAHDD+/////////wAcAAAM8P//B/gGAAAAgh3/////////P4ABAHjB//8fwBMAAAAAf/T/////////jQEA//3//wd4AAgAAPDz/////////z8uAP7///8HOAAPAAD8/P/////////3B+D///8/BAIcAADw+f//////////D/H///9P8OADAADf//////////+P+P///3868AEOgO//////////fxkAAACATx/84X8RBgAAAAAAAAAGAAAA8PCAv/8HZAAAAAAAAIAHAAAAKR7g//8ADEAAAAAAAA8AgD06P4D//4AvAAAAAAAA/rm+koP/AQA/gPb////fgAeApz/4DwBgANj///8DEAD4xQf/BwAAjP//xwMAANjcA/4DAADC/v8YAACAoQ78DwAAAv4vBAAAACDA/wAAEPADAAAA4Dr4HwAAAz8wAACgeP4PAAABBgAAAID5PyAAAAEAAED//4EBAAIAAADOf3AACAAAAPo/EAEBAAD4fwAAAACA8wAAAAAABAAAAAAAAAAAAAAAAAAAAAAA";
+  const FINE = {"california":[-1169,328,-1164,328,-1160,328,-1155,328,-1150,328,-1174,332,-1169,332,-1164,332,-1159,332,-1154,332,-1150,332,-1178,336,-1173,336,-1168,336,-1164,336,-1159,336,-1154,336,-1149,336,-1182,340,-1178,340,-1173,340,-1168,340,-1163,340,-1158,340,-1154,340,-1149,340,-1202,344,-1197,344,-1192,344,-1187,344,-1182,344,-1177,344,-1172,344,-1168,344,-1163,344,-1158,344,-1153,344,-1148,344,-1206,348,-1201,348,-1196,348,-1192,348,-1187,348,-1182,348,-1177,348,-1172,348,-1167,348,-1162,348,-1157,348,-1153,348,-1148,348,-1206,352,-1201,352,-1196,352,-1191,352,-1186,352,-1181,352,-1177,352,-1172,352,-1167,352,-1162,352,-1157,352,-1152,352,-1211,356,-1206,356,-1201,356,-1196,356,-1191,356,-1186,356,-1181,356,-1176,356,-1171,356,-1166,356,-1161,356,-1157,356,-1210,360,-1206,360,-1201,360,-1196,360,-1191,360,-1186,360,-1181,360,-1176,360,-1171,360,-1166,360,-1161,360,-1215,364,-1210,364,-1205,364,-1200,364,-1195,364,-1190,364,-1185,364,-1180,364,-1175,364,-1170,364,-1166,364,-1220,368,-1215,368,-1210,368,-1205,368,-1200,368,-1195,368,-1190,368,-1185,368,-1180,368,-1175,368,-1220,372,-1215,372,-1210,372,-1205,372,-1200,372,-1195,372,-1190,372,-1185,372,-1180,372,-1225,376,-1220,376,-1215,376,-1210,376,-1205,376,-1200,376,-1194,376,-1189,376,-1184,376,-1230,380,-1225,380,-1220,380,-1214,380,-1209,380,-1204,380,-1199,380,-1194,380,-1189,380,-1230,384,-1224,384,-1219,384,-1214,384,-1209,384,-1204,384,-1199,384,-1194,384,-1235,388,-1229,388,-1224,388,-1219,388,-1214,388,-1209,388,-1204,388,-1199,388,-1235,392,-1229,392,-1224,392,-1219,392,-1214,392,-1209,392,-1204,392,-1234,396,-1229,396,-1224,396,-1219,396,-1214,396,-1208,396,-1203,396,-1240,400,-1234,400,-1229,400,-1224,400,-1219,400,-1213,400,-1208,400,-1203,400,-1239,404,-1234,404,-1229,404,-1224,404,-1218,404,-1213,404,-1208,404,-1203,404,-1239,408,-1234,408,-1229,408,-1224,408,-1218,408,-1213,408,-1208,408,-1202,408,-1239,412,-1234,412,-1229,412,-1223,412,-1218,412,-1213,412,-1207,412,-1202,412,-1239,416,-1234,416,-1229,416,-1223,416,-1218,416,-1213,416,-1207,416,-1202,416,-1239,420,-1234,420,-1228,420,-1223,420,-1218,420,-1212,420,-1207,420,-1202,420],"uk":[-53,502,-46,506,-40,506,-39,510,-33,510,-26,510,-20,510,-14,510,-7,510,-1,510,5,510,-26,514,-19,514,-13,514,-7,514,0,514,6,514,-51,518,-45,518,-38,518,-32,518,-25,518,-19,518,-12,518,-6,518,1,518,7,518,-38,522,-31,522,-25,522,-18,522,-12,522,-5,522,1,522,8,522,14,522,-37,526,-31,526,-24,526,-18,526,-11,526,-4,526,2,526,9,526,15,526,-43,530,-37,530,-30,530,-24,530,-17,530,-10,530,-4,530,-43,534,-30,534,-23,534,-16,534,-9,534,-3,534,-29,538,-22,538,-16,538,-9,538,-2,538,-76,542,-63,542,-28,542,-22,542,-15,542,-8,542,-76,546,-69,546,-62,546,-55,546,-35,546,-28,546,-21,546,-14,546,-69,550,-62,550,-48,550,-41,550,-34,550,-27,550,-20,550,-41,554,-34,554,-27,554,-20,554,-62,558,-54,558,-47,558,-40,558,-33,558,-26,558,-54,562,-47,562,-40,562,-32,562,-61,566,-46,566,-39,566,-32,566,-53,570,-46,570,-39,570,-31,570,-24,570,-53,574,-45,574,-38,574,-31,574,-23,574,-52,578,-45,578,-67,582,-52,582,-44,582,-37,582,-36,586],"france":[90,417,91,421,21,425,26,425,91,425,-6,429,0,429,5,429,11,429,16,429,21,429,27,429,-17,433,-11,433,-6,433,0,433,5,433,11,433,16,433,22,433,27,433,33,433,55,433,60,433,66,433,-11,437,-5,437,0,437,6,437,11,437,17,437,22,437,28,437,34,437,39,437,45,437,50,437,56,437,61,437,67,437,72,437,-10,441,-5,441,1,441,6,441,12,441,17,441,23,441,29,441,34,441,40,441,45,441,51,441,56,441,62,441,68,441,73,441,-10,445,-5,445,1,445,7,445,12,445,18,445,24,445,29,445,35,445,40,445,46,445,52,445,57,445,63,445,68,445,-10,449,-4,449,1,449,7,449,13,449,18,449,24,449,30,449,35,449,41,449,47,449,52,449,58,449,64,449,-10,453,-4,453,2,453,8,453,13,453,19,453,25,453,30,453,36,453,42,453,47,453,53,453,59,453,64,453,70,453,-9,457,-3,457,2,457,8,457,14,457,19,457,25,457,31,457,37,457,42,457,48,457,54,457,60,457,65,457,-9,461,-3,461,3,461,8,461,14,461,20,461,26,461,32,461,37,461,43,461,49,461,55,461,60,461,66,461,-14,465,-9,465,-3,465,3,465,9,465,15,465,21,465,26,465,32,465,38,465,44,465,50,465,55,465,-20,469,-14,469,-8,469,-2,469,4,469,9,469,15,469,21,469,27,469,33,469,39,469,45,469,50,469,56,469,62,469,-14,473,-8,473,-2,473,4,473,10,473,16,473,22,473,28,473,33,473,39,473,45,473,51,473,57,473,63,473,69,473,-31,477,-25,477,-19,477,-13,477,-7,477,-2,477,4,477,10,477,16,477,22,477,28,477,34,477,40,477,46,477,52,477,58,477,64,477,70,477,-43,481,-37,481,-31,481,-25,481,-19,481,-13,481,-7,481,-1,481,5,481,11,481,17,481,23,481,29,481,35,481,41,481,47,481,53,481,59,481,65,481,71,481,-43,485,-37,485,-31,485,-25,485,-19,485,-13,485,-7,485,-1,485,5,485,11,485,17,485,23,485,30,485,36,485,42,485,48,485,54,485,60,485,66,485,72,485,78,485,-12,489,-6,489,0,489,6,489,12,489,18,489,24,489,30,489,36,489,42,489,48,489,55,489,61,489,67,489,73,489,79,489,-12,493,-6,493,0,493,6,493,12,493,19,493,25,493,31,493,37,493,43,493,49,493,55,493,62,493,7,497,13,497,19,497,25,497,32,497,38,497,44,497,50,497,20,501,26,501,32,501,39,501,20,505,27,505,33,505,21,509],"norway":[70,583,78,583,55,587,63,587,71,587,78,587,86,587,63,591,71,591,79,591,87,591,95,591,102,591,56,595,64,595,72,595,79,595,87,595,95,595,103,595,111,595,64,599,72,599,80,599,88,599,96,599,104,599,112,599,120,599,56,603,64,603,72,603,80,603,88,603,97,603,105,603,113,603,121,603,56,607,65,607,73,607,81,607,89,607,97,607,105,607,114,607,122,607,48,611,65,611,73,611,81,611,90,611,98,611,106,611,114,611,123,611,57,615,65,615,74,615,82,615,90,615,99,615,107,615,115,615,124,615,65,619,74,619,82,619,91,619,99,619,108,619,116,619,57,623,66,623,74,623,83,623,92,623,100,623,109,623,117,623,84,627,92,627,101,627,110,627,118,627,84,631,93,631,102,631,111,631,120,631,85,635,94,635,112,635,121,635,104,639,113,639,122,639,105,643,114,643,123,643,132,643,115,647,124,647,134,647,126,651,135,651,127,655,136,655,128,659,138,659,149,663,141,667,151,667,143,671,153,671,163,671,157,679,168,679,148,683,170,683,181,683,150,687,161,687,172,687,183,687,194,687,249,687,186,691,197,691,208,691,219,691,231,691,242,691,253,691,177,695,188,695,200,695,211,695,223,695,234,695,246,695,257,695,191,699,203,699,215,699,226,699,238,699,250,699,261,699,284,699,296,699,242,703,265,703,277,703,289,703,301,703,246,707,282,707,294,707]};
+  const VIEWS = {
+    california:{lon:-105, lat:30, z:1},
+    uk:        {lon:5,     lat:45, z:1},
+    france:    {lon:8,     lat:42, z:1},
+    norway:    {lon:14,    lat:50, z:1}
+  };
+  const MARK = {california:[-119.6,37.2], uk:[-1.8,53.4], france:[2.4,46.7], norway:[9.6,61.4]};
+  const D2R = Math.PI/180;
+  const canvas = $("globe"), gctx = canvas.getContext("2d");
+  // land dots: rows every 1°, spaced evenly along each row
+  const land = (() => {
+    const bin = atob(LAND_B64), pts = [];
+    let i = 0;
+    for (let lat = -89.5; lat < 90; lat += 1) {
+      const n = Math.max(1, Math.round(360*Math.cos(lat*D2R)));
+      for (let k = 0; k < n; k++, i++) {
+        if ((bin.charCodeAt(i>>3) >> (i&7)) & 1) pts.push(-180+(k+0.5)*360/n, lat);
+      }
+    }
+    return pts;
+  })();
+  const pre = arr => { // lon,lat pairs -> [sinφ, cosφ·cosλ, cosφ·sinλ]
+    const n = arr.length/2, out = new Float32Array(n*3);
+    for (let j = 0; j < n; j++) {
+      const lo = arr[2*j]*D2R, la = arr[2*j+1]*D2R, cp = Math.cos(la);
+      out[3*j] = Math.sin(la); out[3*j+1] = cp*Math.cos(lo); out[3*j+2] = cp*Math.sin(lo);
+    }
+    return out;
+  };
+  const LAND = pre(land);
+  const REG = Object.fromEntries(Object.entries(FINE).map(([k,v]) => [k, pre(v.map(x => x/10))]));
+  let view = {...VIEWS[grid]}, W = 0, H = 0, dpr = 1, anim = null, hits = [];
+  const css = getComputedStyle(document.documentElement);
+  const col = n => css.getPropertyValue(n).trim();
+
+  function project(v, j, s){ // returns [x, y, z] in unit sphere coords (z>0 visible)
+    const sp = v[3*j], ccl = v[3*j+1], csl = v[3*j+2];
+    const cosd = ccl*s.cl0 + csl*s.sl0, sind = csl*s.cl0 - ccl*s.sl0;
+    return [sind, s.cp0*sp - s.sp0*cosd, s.sp0*sp + s.cp0*cosd];
+  }
+  function drawDots(v, s, R, cx, cy, r, color){
+    gctx.fillStyle = color;
+    for (const band of [[0,.35,.45],[.35,1.01,1]]) {
+      gctx.globalAlpha = band[2];
+      gctx.beginPath();
+      for (let j = 0, n = v.length/3; j < n; j++) {
+        const p = project(v, j, s);
+        if (p[2] <= band[0] || p[2] > band[1]) continue;
+        const x = cx + p[0]*R, y = cy - p[1]*R;
+        if (x < -4 || y < -4 || x > W+4 || y > H+4) continue;
+        gctx.moveTo(x + r, y); gctx.arc(x, y, r, 0, 6.2832);
+      }
+      gctx.fill();
+    }
+    gctx.globalAlpha = 1;
+  }
+  function draw(){
+    if (!W) return;
+    const R = Math.min(W, H)*0.47*view.z, cx = W/2, cy = H/2;
+    const s = {cl0:Math.cos(view.lon*D2R), sl0:Math.sin(view.lon*D2R), cp0:Math.cos(view.lat*D2R), sp0:Math.sin(view.lat*D2R)};
+    gctx.setTransform(dpr,0,0,dpr,0,0);
+    gctx.clearRect(0,0,W,H);
+    gctx.beginPath(); gctx.arc(cx, cy, R, 0, 6.2832);
+    gctx.fillStyle = col("--paper-2"); gctx.fill();
+    gctx.lineWidth = 1; gctx.strokeStyle = col("--rule"); gctx.stroke();
+    drawDots(LAND, s, R, cx, cy, .75, "#9AADA7");
+    hits = [];
+    for (const k of Object.keys(REG)) {
+      const on = k === grid;
+      drawDots(REG[k], s, R, cx, cy, on ? .9 : .7, on ? col("--carbon") : col("--ink-2"));
+      const p = project(pre(MARK[k]), 0, s);
+      if (p[2] <= .15) continue;
+      const x = cx + p[0]*R, y = cy - p[1]*R;
+      if (x < 0 || y < 0 || x > W || y > H) continue;
+      hits.push({k, x, y});
+      gctx.beginPath(); gctx.arc(x, y, on ? 3.2 : 2.2, 0, 6.2832);
+      gctx.fillStyle = on ? col("--carbon") : col("--ink"); gctx.fill();
+      gctx.lineWidth = 1.2; gctx.strokeStyle = "#fff"; gctx.stroke();
+    }
+    canvas.setAttribute("aria-label", `Dot globe centred on ${GRIDS[grid].name}, with California, the United Kingdom, France, and Norway marked.`);
+  }
+  function resize(){
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+    draw();
+  }
+  const ro = new ResizeObserver(resize); ro.observe(canvas);
+
+  function focusGlobe(k){
+    const to = VIEWS[k], from = {...view};
+    let dl = ((to.lon - from.lon + 540) % 360) - 180;
+    const dist = Math.hypot(dl, to.lat - from.lat);
+    if (reduce || dist < .01) { view = {...to}; draw(); return; }
+    const dip = Math.min(.35, dist/300), t0 = performance.now(), dur = 900 + Math.min(700, dist*6);
+    cancelAnimationFrame(anim);
+    const step = now => {
+      const t = Math.min(1, (now - t0)/dur), e = t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+      view.lon = from.lon + dl*e; view.lat = from.lat + (to.lat - from.lat)*e;
+      view.z = Math.max(1, from.z + (to.z - from.z)*e - dip*Math.sin(Math.PI*t)*Math.min(from.z, to.z)*.5);
+      draw();
+      if (t < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
+
+  // drag to turn; click a marker to switch grids
+  let drag = null;
+  canvas.addEventListener("pointerdown", e => { drag = {x:e.clientX, y:e.clientY, lon:view.lon, lat:view.lat, moved:false}; canvas.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
+  canvas.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    const R = Math.min(W, H)*0.47*view.z, k = 180/(Math.PI*R);
+    view.lon = drag.lon - dx*k; view.lat = Math.max(-80, Math.min(80, drag.lat + dy*k));
+    draw();
+  });
+  canvas.addEventListener("pointerup", e => {
+    if (drag && !drag.moved) {
+      const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const h = hits.find(h => Math.hypot(h.x - x, h.y - y) < 12);
+      if (h) { const input = document.querySelector(`input[name=grid][value=${h.k}]`); input.checked = true; input.dispatchEvent(new Event("change")); }
+    }
+    drag = null;
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (drag) return;
+    const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    canvas.style.cursor = hits.some(h => Math.hypot(h.x - x, h.y - y) < 12) ? "pointer" : "grab";
+  });
+  resize();
 
   /* ---------- News ---------- */
   const NEWS = [
