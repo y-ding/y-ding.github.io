@@ -118,20 +118,20 @@ legend{font-weight:600;margin-bottom:.5rem;padding:0;font-size:.86rem}
 
 /* sections */
 section.block{padding:clamp(2.2rem,4vw,3.2rem) 0 0}
-.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:clamp(1rem,4vw,3rem);align-items:start}
+.shead{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,5fr);gap:clamp(1rem,4vw,3rem);align-items:start}
 .side h2,.shead > h2{font-size:1.25rem;font-weight:600;margin:0;line-height:1.2;position:sticky;top:1rem}
-.shead > h2 small{display:block;font:400 .85rem/1.45 var(--sans);color:var(--ink-2);margin-top:.4rem;max-width:22ch}
+.shead > h2 small{display:block;font:400 .85rem/1.45 var(--sans);color:var(--ink-2);margin-top:.4rem;max-width:250px}
 .prose{max-width:var(--measure)}
 .prose p{margin:0 0 1em}
 
 .about{display:block}
 #about .prose{max-width:none}
-#about .shead{align-items:stretch}
+#about .shead{align-items:start}
 #about .side{margin-top:calc(-1.5rem - .8rem)}
 section#about{padding-top:calc(clamp(2.2rem,4vw,3.2rem) + 2.3rem)}
 #about .side h2{line-height:1.5rem;position:static}
 .side{display:flex;flex-direction:column}
-.side .portrait{margin-top:.8rem;width:100%;max-width:200px;flex:1 1 0;min-height:0;aspect-ratio:auto}
+.side .portrait{margin-top:.8rem;width:250px;max-width:100%;flex:none;aspect-ratio:1/1}
 .side .portrait img{height:100%}
 .portrait{width:min(180px,100%);aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--paper-2);display:grid;place-items:center;font-size:2.4rem;color:var(--ink-2)}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85)}
@@ -195,7 +195,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   .shead > h2{position:static}
   #about .side{margin-top:0}
   section#about{padding-top:clamp(2.2rem,4vw,3.2rem)}
-  .side .portrait{flex:none;aspect-ratio:4/5;width:160px}
+  .side .portrait{flex:none;aspect-ratio:1/1;width:160px}
   .dims{grid-template-columns:1fr}
   .dim,.dim + .dim{border-right:0;padding-left:0}
 }
@@ -312,10 +312,9 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     </div>
     <div class="about">
       <div class="prose">
-        <p>I'm <strong>Yi Ding</strong>, an Assistant Professor in the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="#lab"><strong>STYLE Lab</strong></a> (<strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning). I study <a href="#research"><strong>planetary-aware computing</strong></a>: metrics and systems that account for the energy, carbon, water, and biodiversity footprint of computing. The live dashboard at the top of this page is one small example of that work.</p>
+        <p>I'm <strong>Yi Ding</strong>, an Assistant Professor in the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="#lab"><strong>STYLE Lab</strong></a> (<strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning). My work sits where AI and computing systems meet. It applies to sustainability and to mental health. In particular, I study <a href="#research"><strong>planetary-aware computing</strong></a>: metrics and systems that account for the energy, carbon, water, and biodiversity footprint of computing. The live dashboard at the top of this page is one small example of that work.</p>
         <p>I lead the <a href="https://greensoftware.foundation/standards/swi/"><strong>Software Water Intensity (SWI)</strong></a> project at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation), a global effort to standardize how software's water footprint is measured.</p>
-        <p>Before Purdue, I was an NSF Computing Innovation Fellow and postdoctoral associate at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>, mentored by <a href="https://people.csail.mit.edu/mcarbin/">Michael Carbin</a>. I also held a visiting position at <a href="https://www.metacareers.com/life/facebook-infrastructure-inside-data-center-strategy-and-development/">Meta Infra Data Center</a>, where I worked on server maintenance efficiency in hyperscale data centres. I received my Ph.D. in Computer Science from the <a href="http://www.cs.uchicago.edu">University of Chicago</a>, advised by <a href="http://people.cs.uchicago.edu/~hankhoffmann/">Henry Hoffmann</a>.</p>
-        <p>My work sits where AI and machine learning, computer systems, and human-centred computing meet. It applies to sustainability and to mental health.</p>
+        <p>Before Purdue, I was an NSF Computing Innovation Fellow and postdoctoral associate at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>, mentored by <a href="https://people.csail.mit.edu/mcarbin/">Michael Carbin</a>. I also held a visiting position at <a href="https://www.metacareers.com/life/facebook-infrastructure-inside-data-center-strategy-and-development/">Meta Infra Data Center</a>, where I worked on server maintenance efficiency in hyperscale datacenters. I received my Ph.D. in Computer Science from the <a href="http://www.cs.uchicago.edu/">University of Chicago</a>, advised by <a href="http://people.cs.uchicago.edu/~hankhoffmann/">Henry Hoffmann</a>.</p>
         <div class="facts">
           Office: BHEE 336, 465 Northwestern Ave, West Lafayette, IN 47907<br>
           Email: yiding at purdue dot edu
