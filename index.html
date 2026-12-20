@@ -17,7 +17,7 @@
   --carbon:#5E4B3C;     /* peat */
   --water:#2B6A8A;      /* river */
   --bio:#5F7A1F;        /* moss */
-  --serif: "Aptos Serif","Iowan Old Style","Palatino Linotype",Palatino,Charter,"Bitstream Charter","Source Serif Pro",Georgia,ui-serif,serif;
+  --serif: "Aptos","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
   --sans: var(--serif);
   --measure: 92ch;
 }
@@ -25,7 +25,7 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);
-  font-variant-numeric: oldstyle-nums proportional-nums;-webkit-font-smoothing:antialiased}
+  font-variant-numeric: lining-nums proportional-nums;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--water)}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--water);outline-offset:3px;border-radius:2px}
@@ -762,7 +762,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   /* ---------- Papers (add authors/links in the a/u fields) ---------- */
   const TOPICS = {sus:["Sustainability","var(--bio)"], sys:["Systems and ML","var(--carbon)"], hlth:["Health","var(--water)"], fnd:["Foundations","var(--ink-2)"]};
   const PUBS = [
-    {"y": 2027, "t": "TRACE: A Framework for Assessing Environmental Impact of LLM-Based Agentic Systems", "s": "ICSE'27 (NIER)", "f": "The 49th IEEE/ACM International Conference on Software Engineering, New Ideas and Emerging Results Track", "k": "sus", "l": [], "a": "Yi Ding, Shin Hwei Tan, Lei Ma, Jinqiu Yang, Tianyao Shi"},
+    {"y": 2027, "t": "TRACE: A Framework for Assessing Environmental Impact of LLM-Based Agentic Systems", "s": "ICSE'27 (NIER)", "f": "The 49th IEEE/ACM International Conference on Software Engineering, New Ideas and Emerging Results Track", "k": "sus", "l": [], "a": "Yi Ding, Tianyao Shi, Shin Hwei Tan, Lei Ma, Jinqiu Yang"},
     {"y": 2026, "t": "BIRDS: Characterizing and Understanding Biodiversity Impact of Large Language Model Serving", "s": "EMNLP'26", "f": "Findings of The 2026 Conference on Empirical Methods in Natural Language Processing", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2605.27480"]], "a": "Tianyao Shi, Yi Ding"},
     {"y": 2026, "t": "Cost-aware Duration Prediction for Software Upgrades in Datacenters", "s": "MLSys'26", "f": "The 9th Annual Conference on Machine Learning and Systems", "k": "sys", "l": [["OpenReview", "https://openreview.net/forum?id=l72e5oROLT"], ["PDF", "https://mlsys.org/virtual/2026/oral/3765"]], "a": "Yi Ding, Aijia Gao, Thibaud Ryden, Michal Sedlak, Essam Ewaisha, Igor Marnat, Henry Hoffmann"},
     {"y": 2026, "t": "Cache Your Prompt When It's Green — Carbon-Aware Caching for Large Language Model Serving", "s": "SIGMETRICS'26", "f": "ACM on Measurement and Analysis of Computer Systems (POMACS)", "k": "sus", "l": [["arXiv", "https://arxiv.org/abs/2505.23970"], ["PDF", "https://dl.acm.org/doi/10.1145/3788087"]], "a": "Yuyang Tian, Desen Sun, Yi Ding, Sihang Liu"},
