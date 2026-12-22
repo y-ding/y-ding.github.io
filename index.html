@@ -17,7 +17,7 @@
   --carbon:#5E4B3C;     /* peat */
   --water:#2B6A8A;      /* river */
   --bio:#5F7A1F;        /* moss */
-  --serif: "Aptos","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --serif: "Aptos Serif","Iowan Old Style","Palatino Linotype",Palatino,Charter,"Bitstream Charter","Source Serif Pro",Georgia,ui-serif,serif;
   --sans: var(--serif);
   --measure: 92ch;
 }
@@ -25,7 +25,7 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);
-  font-variant-numeric: lining-nums proportional-nums;-webkit-font-smoothing:antialiased}
+  font-variant-numeric: oldstyle-nums proportional-nums;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--water)}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--water);outline-offset:3px;border-radius:2px}
@@ -288,7 +288,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
   </div>
   <div class="method" id="method" hidden>
   <ol>
-    <li><strong>Electricity.</strong> Data this page has transferred, measured in your browser, × 0.114 kWh/GB for networks and data centres (Sustainable Web Design Model v4). Add the time this tab has been visible × your device's power: 20 W for a laptop or desktop, 1.5 W for a phone or tablet. The method is attributional, so the device figure covers the whole device, including its screen.</li>
+    <li><strong>Electricity.</strong> Data this page has transferred, measured in your browser, × 0.114 kWh/GB for networks and datacenters (Sustainable Web Design Model v4). Add the time this tab has been visible × your device's power: 20 W for a laptop or desktop, 1.5 W for a phone or tablet. The method is attributional, so the device figure covers the whole device, including its screen.</li>
     <li><strong>Live counting.</strong> The figures update while this tab is visible and pause while it is hidden. The green dot after the sentence pulses while counting.</li>
     <li><strong>Grid intensities.</strong> Each kWh is multiplied by the selected grid's per-kWh carbon, water, acidification, and ozone-formation intensities. These come from Table 1 of BIRDS (EMNLP 2026 Findings).</li>
     <li><strong>Biodiversity.</strong> The four pathways are converted to species·yr with ReCiPe 2016 endpoint factors at a 100-year horizon, then summed.</li>
@@ -297,7 +297,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     <thead><tr><th>Per kWh</th><th>kg CO₂e</th><th>m³ water</th><th>kg SO₂e</th><th>kg NOₓe</th><th>species·yr</th></tr></thead>
     <tbody id="ttable"></tbody>
   </table>
-  <p class="note">Endpoint factors: climate change 2.80×10⁻⁹ per kg CO₂e; water use 1.35×10⁻⁸ per m³; acidification 2.12×10⁻⁷ per kg SO₂e; ozone formation 1.29×10⁻⁷ per kg NOₓe. Only operational impact is counted. Manufacturing, transport, and recycling are left out; for LLM serving, BIRDS puts those at about 4% of the total. Grid water includes data-centre cooling, so it slightly overstates water use for your own device. Data transfer that your browser served from cache counts as zero. The globe is drawn from <a href="https://www.naturalearthdata.com/">Natural Earth</a> land and country outlines (public domain), with a simplified outline for California. This page loads no fonts, trackers or third-party scripts. Sources: <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Sustainable Web Design Model</a>, <a href="https://github.com/TianyaoShi/BIRDS">BIRDS</a>, <a href="https://doi.org/10.1007/s11367-016-1246-y">ReCiPe 2016</a>.</p>
+  <p class="note">Endpoint factors: climate change 2.80×10⁻⁹ per kg CO₂e; water use 1.35×10⁻⁸ per m³; acidification 2.12×10⁻⁷ per kg SO₂e; ozone formation 1.29×10⁻⁷ per kg NOₓe. Only operational impact is counted. Manufacturing, transport, and recycling are left out; for LLM serving, BIRDS puts those at about 4% of the total. Grid water includes datacenter cooling, so it slightly overstates water use for your own device. Data transfer that your browser served from cache counts as zero. The globe is drawn from <a href="https://www.naturalearthdata.com/">Natural Earth</a> land and country outlines (public domain), with a simplified outline for California. This page loads no fonts, trackers or third-party scripts. Sources: <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Sustainable Web Design Model</a>, <a href="https://github.com/TianyaoShi/BIRDS">BIRDS</a>, <a href="https://doi.org/10.1007/s11367-016-1246-y">ReCiPe 2016</a>.</p>
   </div>
 </section>
 
@@ -313,7 +313,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     <div class="about">
       <div class="prose">
         <p>I'm <strong>Yi Ding</strong>, an Assistant Professor in the <a href="https://engineering.purdue.edu/ECE">Elmore Family School of Electrical and Computer Engineering</a> at <a href="https://www.purdue.edu/">Purdue University</a>, where I lead the <a href="#lab"><strong>STYLE Lab</strong></a> (<strong>S</strong>ustainable and <strong>T</strong>rustworthy computing s<strong>Y</strong>stems and <strong>LE</strong>arning). My work sits where AI and computing systems meet. It applies to sustainability and to mental health. In particular, I study <a href="#research"><strong>planetary-aware computing</strong></a>: metrics and systems that account for the energy, carbon, water, and biodiversity footprint of computing. The live dashboard at the top of this page is one small example of that work.</p>
-        <p>I lead the <a href="https://greensoftware.foundation/standards/swi/"><strong>Software Water Intensity (SWI)</strong></a> project at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation), a global effort to standardize how software's water footprint is measured.</p>
+        <p>I lead the <a href="https://greensoftware.foundation/standards/swi/"><strong>Software Water Intensity (SWI)</strong></a> project at the <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation), a global effort to standardize how the water footprint of software and infrastructure is measured.</p>
         <p>Before Purdue, I was an NSF Computing Innovation Fellow and postdoctoral associate at <a href="https://www.csail.mit.edu/">MIT CSAIL</a>, mentored by <a href="https://people.csail.mit.edu/mcarbin/">Michael Carbin</a>. I also held a visiting position at <a href="https://www.metacareers.com/life/facebook-infrastructure-inside-data-center-strategy-and-development/">Meta Infra Data Center</a>, where I worked on server maintenance efficiency in hyperscale datacenters. I received my Ph.D. in Computer Science from the <a href="http://www.cs.uchicago.edu/">University of Chicago</a>, advised by <a href="http://people.cs.uchicago.edu/~hankhoffmann/">Henry Hoffmann</a>.</p>
         <div class="facts">
           Office: BHEE 336, 465 Northwestern Ave, West Lafayette, IN 47907<br>
@@ -331,8 +331,9 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     <div class="dims">
       <div class="dim">
         <h3><svg class="ic" style="color:var(--energy)" aria-hidden="true"><use href="#i-energy"/></svg><svg class="ic" style="color:var(--carbon)" aria-hidden="true"><use href="#i-carbon"/></svg>Energy and carbon</h3>
-        <p>Measuring, forecasting, and reducing emissions from data centres and LLM serving.</p>
+        <p>Measuring, forecasting, and reducing emissions from datacenter and LLM serving.</p>
         <ul>
+          <li>Environmental impact of LLM agents <em>ICSE 2027 NIER</em></li>
           <li><a href="https://arxiv.org/abs/2505.23970">Carbon-aware prompt caching</a> <em>SIGMETRICS 2026</em></li>
           <li><a href="https://arxiv.org/abs/2412.20322">Disaggregated speculative decoding</a> <em>IEEE CAL 2025</em></li>
           <li><a href="https://dl.acm.org/doi/10.1145/3679240.3734630">EnsembleCI</a> carbon-intensity forecasting <em>e-Energy 2025</em></li>
@@ -342,7 +343,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
       </div>
       <div class="dim">
         <h3><svg class="ic" style="color:var(--water)" aria-hidden="true"><use href="#i-water"/></svg>Water</h3>
-        <p>Measuring software's water footprint, including a shared industry standard.</p>
+        <p>Measuring the water footprint of software and infrastructure, including an industry standard.</p>
         <ul>
           <li><a href="https://greensoftware.foundation/standards/swi/">Software Water Intensity</a>, <a href="https://greensoftware.foundation/">Green Software Foundation</a> (part of the Linux Foundation) <em>project lead</em></li>
           <li><a href="https://arxiv.org/abs/2506.22773">A water-stress-weighted metric</a> <em>HotCarbon 2025</em></li>
@@ -696,6 +697,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
 
   /* ---------- News ---------- */
   const NEWS = [
+    ["2026-12","TRACE, a framework for assessing the environmental impact of LLM agents, was accepted to <a href='https://conf.researchr.org/track/icse-2027/icse-2027-new-ideas-and-emerging-results--nier-E'>ICSE 2027 (NIER track)</a>."],
     ["2026-09","Featured on the Environment Variables podcast: <a href='https://shows.acast.com/environment-variables/episodes/backstage-software-water-intensity'>Backstage: Software Water Intensity</a> (also on <a href='https://www.youtube.com/watch?v=hd_SiXEUN8Y'>YouTube</a>)."],
     ["2026-09","Gave a talk, <a href='https://drive.google.com/file/d/12X2juooa8tpqy26Te4R_4NF8INx7_kd-/view?usp=sharing'>Water as a New Constraint for Sustainable Intelligent Computing</a>, at the <a href='https://shonan.nii.ac.jp/seminars/251/'>NII Shonan Meeting</a>: <a href='https://devopssustain.github.io/shonan251/'>Green Intelligence</a>, Japan."],
     ["2026-08","<a href='https://arxiv.org/abs/2605.27480'>BIRDS</a>, on the biodiversity impact of LLM serving, was accepted to <a href='https://2026.emnlp.org/'>EMNLP 2026</a> Findings."],
@@ -708,7 +710,7 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     ["2026-01","Podcast: <a href='https://www.youtube.com/watch?v=3e9bozl55Ck'>The Hidden Cost of AI: Making Data Centers Sustainable</a> (<a href='https://apple.co/4trZiNM'>Apple Podcasts</a>, <a href='https://bit.ly/3Mk21rW'>Spotify</a>)."],
     ["2025-11","Published the <a href='https://drops.dagstuhl.de/entities/document/10.4230/DagRep.15.3.113'>manifesto</a> of the <a href='https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/25122'>Dagstuhl Perspectives Workshop: Climate Change: What is Computing's Responsibility?</a>, co-authored with the late <a href='https://cacm.acm.org/news/in-memoriam-vicki-l-hanson/'>Vicki L. Hanson</a>."],
     ["2025-10","<a href='https://arxiv.org/abs/2412.20322'>Carbon-efficient disaggregated speculative decoding</a> was accepted to <a href='https://www.computer.org/csdl/journal/ca'>IEEE Computer Architecture Letters</a>. Our work on the <a href='https://arxiv.org/abs/2506.20442'>biodiversity impacts of computing</a> was featured on the <a href='https://engineering.purdue.edu/ECE/News/2025/purdue-ece-research-reveals-how-computing-impacts-global-biodiversity'>Purdue ECE webpage</a>."],
-    ["2025-08","Talked about the <a href='https://arxiv.org/abs/2506.22773'>water consumption impacts</a> of AI and data centres at the <a href='https://thewhiteriveralliance.org/programs/indiana-water-summit/'>Indiana Water Summit</a>."],
+    ["2025-08","Talked about the <a href='https://arxiv.org/abs/2506.22773'>water consumption impacts</a> of AI and datacenters at the <a href='https://thewhiteriveralliance.org/programs/indiana-water-summit/'>Indiana Water Summit</a>."],
     ["2025-06","Two <a href='https://hotcarbon.org/'>HotCarbon'25</a> papers, on water and on biodiversity impacts."],
     ["2025-05","<a href='https://aclanthology.org/2025.acl-long.519/'>FUEL</a>, a benchmark for the environmental impact of LLM serving, was accepted to the <a href='https://2025.aclweb.org/'>ACL 2025 main conference</a>."],
     ["2025-04","SSL-SE-EEG, on learning from unlabelled EEG, was accepted to <a href='https://embc.embs.org/2025'>IEEE EMBC 2025</a>."],
@@ -720,14 +722,14 @@ footer{margin-top:clamp(3rem,7vw,5rem);border-top:2px solid var(--ink);padding:1
     ["2024-12","Gavin Fortwendel won <a href='https://www.purdue.edu/undergrad-research/conferences/fall/archive/past-winners.php'>1st Place in Research Talk in CoE at the Fall 2024 Undergrad Research Expo</a>."],
     ["2024-10","Received <a href='https://www.purdue.edu/research/oevprp/funding-and-grant-writing/funding/seed-funding-for-high-impact-review-papers.php'>Seed Funding for High-Impact Review Papers (2024)</a> with Inez Hua. A <a href='https://www.purdue.edu/discoverypark/duri/'>DUIRI</a> internship on facility-level water datasets was accepted (<a href='https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&amp;id=1164'>project</a>)."],
     ["2024-09","A position paper on <a href='https://ieeexplore.ieee.org/document/10765824'>sustainable LLM serving</a> was accepted to <a href='https://www.igscc.org/igsc24-schedule'>IGSC'24</a>."],
-    ["2024-07","Two <a href='https://hotcarbon.org/'>HotCarbon'24</a> papers, on data-centre decarbonization and sustainable LLMs."],
+    ["2024-07","Two <a href='https://hotcarbon.org/'>HotCarbon'24</a> papers, on datacenter decarbonization and sustainable LLMs."],
     ["2024-06","Two <a href='https://www.purdue.edu/discoverypark/duri/'>DUIRI</a> internship proposals were accepted: <a href='https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&amp;id=1092'>LCA for sustainable AI</a> and <a href='https://www.purdue.edu/undergrad-research/ourconnect/index.php?q=projectview&amp;id=1100'>energy use in autonomous-vehicle training</a>. Applications opened for the <a href='https://nsf-desc-2024.github.io/'>NSF Workshop on Sustainable Computing</a> (<a href='https://nsf-desc-2024.github.io/application/'>apply here</a>)."],
     ["2024-04","Announced the <a href='https://www.nsf.gov/awardsearch/showAward?AWD_ID=2413870&amp;HistoricalAwards=false'>NSF Sustainability in Computing Workshop</a>, organized with <a href='https://engineering.purdue.edu/CE/People/ptProfile?resource_id=2057'>Inez Hua</a>."],
     ["2023-08","Joined <a href='https://engineering.purdue.edu/ECE'>Purdue ECE</a> as an Assistant Professor."],
     ["2022-08","Gave a talk at the <a href='https://fbresearchevents.bevylabs.com/events/details/facebook-research-meta-research-events-presents-infrastructure-data-science-faculty-workshop-at-kdd-2022/'>Meta Infrastructure Data Science Faculty Workshop</a> at KDD 2022."],
     ["2022-06","<a href='https://arxiv.org/abs/2202.12924'>CAFQA</a> was accepted to ASPLOS 2023."],
     ["2022-04","<a href='https://arxiv.org/abs/1908.03531'>Minimax designs</a> for long-term causal effects was accepted to Biometrika."],
-    ["2022-01","<a href='https://arxiv.org/abs/2203.08339'>NURD</a>, for data-centre straggler prediction, was accepted to MLSys 2022."],
+    ["2022-01","<a href='https://arxiv.org/abs/2203.08339'>NURD</a>, for datacenter straggler prediction, was accepted to MLSys 2022."],
     ["2021-08","Received a <a href='https://research.fb.com/blog/2021/08/announcing-the-winners-of-the-2021-statistics-for-improving-insights-models-and-decisions-request-for-proposals/'>Meta Research Award</a>."],
     ["2021-07","<a href='https://arxiv.org/abs/2112.06148'>Programming with Neural Surrogates of Programs</a> was accepted to Onward! 2021."],
     ["2021-05","<a href='paper/FSE2021.pdf'>GIL</a>, for configuration extrapolation, was accepted to ESEC/FSE 2021."],
